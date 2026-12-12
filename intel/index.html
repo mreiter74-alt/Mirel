@@ -38,7 +38,7 @@ main{padding:0 max(16px,4vw) 40px}
 .it{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .dt{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}
 .dt small{display:block;font-weight:400;color:var(--mut)}
-.it a{font-weight:600;text-decoration:none;font-size:17px;line-height:1.35}
+.it a{font-weight:600;text-decoration:none;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
 .it a:hover{text-decoration:underline}
 .meta{color:var(--mut);font-size:14px;margin-top:4px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -49,11 +49,18 @@ main{padding:0 max(16px,4vw) 40px}
 .new{color:var(--red);font-weight:700}
 .dl{color:var(--red)}
 .empty{padding:40px 0;color:var(--mut)}
+.note{font-size:15px;margin-top:6px}
+.tag.tr{background:var(--bg);box-shadow:inset 0 0 0 2px var(--red);color:var(--ink);font-weight:600}
+.trs{margin:16px 0 0;padding:12px 14px;background:var(--chip);font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lang{display:flex;flex:none;border:2px solid var(--ink)}
+.lang button{font:inherit;font-size:15px;font-weight:700;min-height:44px;min-width:48px;padding:0 10px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.it{grid-template-columns:minmax(0,1fr)}.dt small{display:inline;margin-inline-start:8px}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>Trade Intel</h1><div class="upd" id="upd">Тендеры и проекты: Ближний Восток, Африка, Центральная Азия</div></div></header>
+<header><div class="wrap"><div class="top"><h1>Trade Intel</h1><div class="lang" id="lang" role="group" aria-label="Язык / Language"><button type="button" data-l="ru" lang="ru">RU</button><button type="button" data-l="en" lang="en">EN</button></div></div><div class="upd" id="upd">Тендеры и проекты: Ближний Восток, Африка, Центральная Азия</div></div></header>
 <section class="stats wrap" id="stats"></section>
 <div class="ctl"><div class="wrap" style="display:grid;gap:10px">
 <input type="search" id="q" placeholder="Поиск: страна, товар, компания" aria-label="Поиск">
@@ -77,16 +84,35 @@ try{L0.innerHTML='<p class="empty">Загрузка…</p>';
  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(blob.iv)},key,ub(blob.ct));
  D=JSON.parse(new TextDecoder().decode(pt));
 }catch(e){return fail('Не удалось открыть данные. Проверьте ссылку или интернет.')}
-const REG={all:'Все регионы',middle_east:'Ближний Восток',africa:'Африка',central_asia:'Центральная Азия'};
-const CAT={all:'Все категории',grain:'Зерно',vegoil:'Масло',fertilizer:'Удобрения',epc:'EPC / промышленность'};
-const SRC={worldbank:'Всемирный банк',worldbank_awards:'Всемирный банк',afdb:'AfDB',press:'Пресса'};
-const TYP={all:'Всё',open:'Тендеры',res:'Итоги',spot:'Спот и фрахт'};
+const T={
+ ru:{loc:'ru-RU',regs:'Ближний Восток, Африка, Центральная Азия',sub:'Тендеры и проекты',upd:'Обновлено',q:'Поиск: страна, товар, компания',qa:'Поиск',gt:'Тип',gr:'Регион',gc:'Категория',
+  REG:{all:'Все регионы',middle_east:'Ближний Восток',africa:'Африка',central_asia:'Центральная Азия'},
+  CAT:{all:'Все категории',grain:'Зерно',vegoil:'Масло',fertilizer:'Удобрения',epc:'EPC / промышленность'},
+  SRC:{worldbank:'Всемирный банк',worldbank_awards:'Всемирный банк',afdb:'AfDB',press:'Пресса'},
+  TYP:{all:'Всё',open:'Тендеры',res:'Итоги',spot:'Спот и фрахт',tr:'Трейдеры EuroGrain'},
+  st:['Всего находок','Новых за 7 дней','Приём заявок идёт','Итоги и спот'],
+  site:'сайт',cont:'Контакты продавца',src:'источник',mln:'млн',ths:'тыс.',dl:'срок',nw:'Новое',buy:'Покупатель',sell:'Продавец',
+  empty:'Ничего не найдено. Попробуйте снять фильтры.',trs:(n,l)=>`Трейдеры из каталога EuroGrain 2026: ${n}. В сделках упоминаются: ${l||'пока никто'}. Остальные пока не встречались в открытых источниках по региону.`,more:n=>`Показаны 300 из ${n}. Уточните поиск.`,NT:{}},
+ en:{loc:'en-GB',regs:'Middle East, Africa, Central Asia',sub:'Tenders and projects',upd:'Updated',q:'Search: country, commodity, company',qa:'Search',gt:'Type',gr:'Region',gc:'Category',
+  REG:{all:'All regions',middle_east:'Middle East',africa:'Africa',central_asia:'Central Asia'},
+  CAT:{all:'All categories',grain:'Grain',vegoil:'Vegetable oil',fertilizer:'Fertilizer',epc:'EPC / industry'},
+  SRC:{worldbank:'World Bank',worldbank_awards:'World Bank',afdb:'AfDB',press:'Press'},
+  TYP:{all:'All',open:'Tenders',res:'Results',spot:'Spot & freight',tr:'EuroGrain traders'},
+  st:['Total found','New in 7 days','Open for bids','Results & spot'],
+  site:'website',cont:'Seller contacts',src:'source',mln:'M',ths:'K',dl:'due',nw:'New',buy:'Buyer',sell:'Seller',
+  empty:'Nothing found. Try clearing the filters.',trs:(n,l)=>`Traders from the EuroGrain 2026 catalogue: ${n}. Named in deals: ${l||'none yet'}. The others have not yet appeared in open sources for the region.`,more:n=>`Showing 300 of ${n}. Refine your search.`,
+  NT:{'Итог тендера':'Tender result','Итог: контракт заключён':'Result: contract awarded','Тендер':'Tender','Спот':'Spot','Фрахт':'Freight'}}
+};
+let lang='ru';try{const v=localStorage.getItem('ti-lang');if(T[v])lang=v}catch(e){}
+let t=T[lang],REG=t.REG,CAT=t.CAT,SRC=t.SRC,TYP=t.TYP;
+const nt=s=>{s=s||'';if(t.NT[s])return t.NT[s];for(const k of ['Спот','Фрахт'])if(s.startsWith(k)&&t.NT[k])return t.NT[k]+s.slice(k.length);return s};
 const isSpot=i=>/^(Спот|Фрахт)/.test(i.notice_type||'');
 const isRes=i=>!isSpot(i)&&(!!i.winner||/^Итог/.test(i.notice_type||''));
 const kind=i=>isSpot(i)?'spot':isRes(i)?'res':'open';
+const trs=i=>i.traders||[];
 const safeUrl=u=>/^https?:\/\//.test(u||'')?u:'';
-const contact=c=>{if(!c)return '';const w=safeUrl(c.website),src=safeUrl(c.source);const bits=[w?`<a href="${esc(w)}" target="_blank" rel="noopener">сайт</a>`:'',c.email?esc(c.email):'',c.phone?esc(c.phone):'',c.address?esc(c.address):''].filter(Boolean);return bits.length?`<span>Контакты продавца: ${bits.join(' · ')}${src?` <a href="${esc(src)}" target="_blank" rel="noopener">(источник)</a>`:''}</span>`:''};
-const money=v=>!v?'':v>=1e6?`$${(v/1e6).toFixed(1)} млн`:`$${Math.round(v/1e3)} тыс.`;
+const contact=c=>{if(!c)return '';const w=safeUrl(c.website),src=safeUrl(c.source);const bits=[w?`<a href="${esc(w)}" target="_blank" rel="noopener">${t.site}</a>`:'',c.email?esc(c.email):'',c.phone?esc(c.phone):'',c.address?esc(c.address):''].filter(Boolean);return bits.length?`<span>${t.cont}: ${bits.join(' · ')}${src?` <a href="${esc(src)}" target="_blank" rel="noopener">(${t.src})</a>`:''}</span>`:''};
+const money=v=>!v?'':v>=1e6?`$${(v/1e6).toFixed(1)} ${t.mln}`:`$${Math.round(v/1e3)} ${t.ths}`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=new Date();const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const ago=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return iso(d)};
@@ -96,30 +122,41 @@ try{Object.assign(st,JSON.parse(localStorage.getItem('ti-filter')||'{}'))}catch(
 const it=D.items;
 const fresh=i=>(i.first_seen||'').slice(0,10)>=wk;
 const open=i=>i.deadline&&i.deadline>=td;
-const stats=[
- ['Всего находок',it.length,''],
- ['Новых за 7 дней',it.filter(fresh).length,'hot'],
- ['Приём заявок идёт',it.filter(open).length,''],
- ['Итоги и спот',it.filter(i=>isRes(i)||isSpot(i)).length,''],
-];
-document.getElementById('stats').innerHTML=stats.map(([l,v,c])=>`<div class="stat ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
-if(D.updated){const u=new Date(D.updated);document.getElementById('upd').textContent=`Обновлено ${u.toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})} · Ближний Восток, Африка, Центральная Азия`}
+function head(){
+ const stats=[
+  [t.st[0],it.length,''],
+  [t.st[1],it.filter(fresh).length,'hot'],
+  [t.st[2],it.filter(open).length,''],
+  [t.st[3],it.filter(i=>isRes(i)||isSpot(i)).length,''],
+ ];
+ document.getElementById('stats').innerHTML=stats.map(([l,v,c])=>`<div class="stat ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
+ const U=document.getElementById('upd');
+ if(D.updated){const u=new Date(D.updated);U.textContent=`${t.upd} ${u.toLocaleString(t.loc,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})} · ${t.regs}`}else U.textContent=`${t.sub}: ${t.regs}`;
+}
 const chips=(el,map,key)=>{el.innerHTML=Object.entries(map).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${st[key]===k}">${v}</button>`).join('');
  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset.k;save();chips(el,map,key);render()}};
 const save=()=>{try{localStorage.setItem('ti-filter',JSON.stringify(st))}catch(e){}};
-const q=document.getElementById('q');q.value=st.q;q.oninput=()=>{st.q=q.value;save();render()};
+const q=document.getElementById('q');q.value=st.q;
+function setLang(l){lang=l;t=T[l];REG=t.REG;CAT=t.CAT;SRC=t.SRC;TYP=t.TYP;try{localStorage.setItem('ti-lang',l)}catch(e){}
+ document.documentElement.lang=l;q.placeholder=t.q;q.setAttribute('aria-label',t.qa);
+ document.getElementById('typ').setAttribute('aria-label',t.gt);document.getElementById('reg').setAttribute('aria-label',t.gr);document.getElementById('cat').setAttribute('aria-label',t.gc);
+ document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ head();chips(document.getElementById('typ'),TYP,'t');chips(document.getElementById('reg'),REG,'r');chips(document.getElementById('cat'),CAT,'c');render()}
+document.getElementById('lang').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.l!==lang)setLang(b.dataset.l)};q.oninput=()=>{st.q=q.value;save();render()};
 function render(){
  const s=st.q.trim().toLowerCase();
- const rows=it.filter(i=>(st.t==='all'||kind(i)===st.t)&&(st.r==='all'||i.region===st.r)&&(st.c==='all'||i.categories.includes(st.c))&&(!s||`${i.title} ${i.country} ${i.notice_type} ${i.winner||''} ${i.buyer||''}`.toLowerCase().includes(s)));
+ const rows=it.filter(i=>(st.t==='all'||(st.t==='tr'?trs(i).length>0:kind(i)===st.t))&&(st.r==='all'||i.region===st.r)&&(st.c==='all'||i.categories.includes(st.c))&&(!s||`${i.title} ${i.country} ${i.notice_type} ${i.winner||''} ${i.buyer||''} ${i.description||''} ${trs(i).join(' ')}`.toLowerCase().includes(s)));
  const L=document.getElementById('list');
- if(!rows.length){L.innerHTML='<p class="empty">Ничего не найдено. Попробуйте снять фильтры.</p>';return}
- L.innerHTML=rows.slice(0,300).map(i=>`<article class="it"><div class="dt">${esc(i.published||(i.first_seen||'').slice(0,10))}${i.deadline?`<small class="${open(i)?'dl':''}">срок ${esc(i.deadline)}</small>`:''}</div>
+ let pre='';if(st.t==='tr'){const c={};it.forEach(i=>trs(i).forEach(n=>c[n]=(c[n]||0)+1));pre=`<p class="trs">${esc(t.trs(D.traders_total||0,Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([n,k])=>`${n} (${k})`).join(', ')))}</p>`}
+ if(!rows.length){L.innerHTML=pre+`<p class="empty">${t.empty}</p>`;return}
+ L.innerHTML=pre+rows.slice(0,300).map(i=>`<article class="it"><div class="dt">${esc(i.published||(i.first_seen||'').slice(0,10))}${i.deadline?`<small class="${open(i)?'dl':''}">${t.dl} ${esc(i.deadline)}</small>`:''}</div>
  <div><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>
- <div class="meta">${fresh(i)?'<span class="new">Новое · </span>':''}${esc([i.country,SRC[i.source]||i.source,i.notice_type].filter(Boolean).join(' · '))}</div>
- ${(isRes(i)||isSpot(i))&&(i.buyer||i.winner)?`<div class="deal">${i.buyer?`<span>Покупатель: <b>${esc(i.buyer)}</b></span>`:''}${i.winner?`<span>Продавец: <b>${esc(i.winner)}</b>${i.winner_country?` (${esc(i.winner_country)})`:''}${i.amount_usd?` · ${money(i.amount_usd)}`:''}</span>`:''}${contact(i.contact)}</div>`:''}
- <div class="tags">${i.categories.map(c=>`<span class="tag ${c!=='epc'?'c':''}">${esc(CAT[c]||c)}</span>`).join('')}<span class="tag">${esc(REG[i.region]||'')}</span></div></div></article>`).join('')+(rows.length>300?`<p class="empty">Показаны 300 из ${rows.length}. Уточните поиск.</p>`:'');
+ <div class="meta">${fresh(i)?`<span class="new">${t.nw} · </span>`:''}${esc([i.country,SRC[i.source]||i.source,nt(i.notice_type)].filter(Boolean).join(' · '))}</div>
+ ${(isRes(i)||isSpot(i))&&(i.buyer||i.winner)?`<div class="deal">${i.buyer?`<span>${t.buy}: <b>${esc(i.buyer)}</b></span>`:''}${i.winner?`<span>${t.sell}: <b>${esc(i.winner)}</b>${i.winner_country?` (${esc(i.winner_country)})`:''}${i.amount_usd?` · ${money(i.amount_usd)}`:''}</span>`:''}${contact(i.contact)}</div>`:''}
+ ${i.source==='press'&&i.description?`<div class="note">${esc(i.description)}</div>`:''}
+ <div class="tags">${trs(i).map(n=>`<span class="tag tr">EuroGrain · ${esc(n)}</span>`).join('')}${i.categories.map(c=>`<span class="tag ${c!=='epc'?'c':''}">${esc(CAT[c]||c)}</span>`).join('')}<span class="tag">${esc(REG[i.region]||'')}</span></div></div></article>`).join('')+(rows.length>300?`<p class="empty">${t.more(rows.length)}</p>`:'');
 }
-chips(document.getElementById('typ'),TYP,'t');chips(document.getElementById('reg'),REG,'r');chips(document.getElementById('cat'),CAT,'c');render();
+setLang(lang);
 })();
 </script>
 </body>
