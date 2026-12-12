@@ -3,6 +3,8 @@
 <meta name="description" content="Mirel Pro Solutions Ltd supplies industrial equipment, spare parts and components to enterprises in Uzbekistan and across Central Asia, and helps with product certification in Uzbekistan.">
 <link rel="alternate" hreflang="en" href="https://www.mirelprosolutions.com/">
 <link rel="alternate" hreflang="de" href="https://www.mirelprosolutions.com/de/">
+<link rel="alternate" hreflang="ru" href="https://www.mirelprosolutions.com/ru/">
+<link rel="alternate" hreflang="uz" href="https://www.mirelprosolutions.com/uz/">
 <link rel="alternate" hreflang="x-default" href="https://www.mirelprosolutions.com/">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -67,6 +69,13 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2
 .lang a{color:#fff;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.08em;padding:5px 8px;border:1px solid rgba(255,255,255,.45);border-radius:3px;text-shadow:0 1px 6px rgba(0,20,50,.5);background:rgba(10,30,60,.18)}
 .lang a[aria-current="true"]{background:#fff;color:#16224a;text-shadow:none;border-color:#fff}
 @media (max-width:560px){.nav{justify-content:flex-start}}
+@media (max-width:720px){
+  .hero{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--band);padding:calc(10px + env(safe-area-inset-top,0px)) var(--gutter-r) 10px var(--gutter-l)}
+  .hero img{order:3;flex:0 0 auto;width:calc(100% + var(--gutter-l) + var(--gutter-r));max-width:none;margin:2px calc(-1 * var(--gutter-r)) -10px calc(-1 * var(--gutter-l))}
+  .nav,.lang{position:static;padding:0;inset:auto}
+  .nav{flex:1 1 auto;flex-wrap:wrap;justify-content:flex-start;gap:4px 18px}
+  .lang{margin-left:auto}
+}
 
 /* ---------- Shared ---------- */
 section{padding-block:clamp(56px,8vw,104px)}
@@ -166,7 +175,7 @@ footer{background:var(--band);color:var(--band-ink)}
     <a href="#certification">Certification</a>
     <a href="#contact">Contact Us</a>
   </nav>
-  <div class="lang" aria-label="Language"><a href="/" lang="en" aria-current="true">EN</a><a href="/de/" lang="de" hreflang="de">DE</a></div>
+  <div class="lang" aria-label="Language"><a href="/" lang="en" aria-current="true">EN</a><a href="/de/" lang="de" hreflang="de">DE</a><a href="/ru/" lang="ru" hreflang="ru">RU</a><a href="/uz/" lang="uz" hreflang="uz">UZ</a></div>
 </header>
 
 <main>
