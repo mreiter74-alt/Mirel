@@ -1,0 +1,15 @@
+{
+  "name": "Mirel Pro Solutions",
+  "short_name": "Mirel Pro",
+  "description": "Industrial equipment, spare parts and components for Uzbekistan and Central Asia.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#16224a",
+  "theme_color": "#16224a",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
