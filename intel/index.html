@@ -84,6 +84,8 @@ const TYP={all:'Всё',open:'Тендеры',res:'Итоги',spot:'Спот и
 const isSpot=i=>/^(Спот|Фрахт)/.test(i.notice_type||'');
 const isRes=i=>!isSpot(i)&&(!!i.winner||/^Итог/.test(i.notice_type||''));
 const kind=i=>isSpot(i)?'spot':isRes(i)?'res':'open';
+const safeUrl=u=>/^https?:\/\//.test(u||'')?u:'';
+const contact=c=>{if(!c)return '';const w=safeUrl(c.website),src=safeUrl(c.source);const bits=[w?`<a href="${esc(w)}" target="_blank" rel="noopener">сайт</a>`:'',c.email?esc(c.email):'',c.phone?esc(c.phone):'',c.address?esc(c.address):''].filter(Boolean);return bits.length?`<span>Контакты продавца: ${bits.join(' · ')}${src?` <a href="${esc(src)}" target="_blank" rel="noopener">(источник)</a>`:''}</span>`:''};
 const money=v=>!v?'':v>=1e6?`$${(v/1e6).toFixed(1)} млн`:`$${Math.round(v/1e3)} тыс.`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=new Date();const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -114,7 +116,7 @@ function render(){
  L.innerHTML=rows.slice(0,300).map(i=>`<article class="it"><div class="dt">${esc(i.published||(i.first_seen||'').slice(0,10))}${i.deadline?`<small class="${open(i)?'dl':''}">срок ${esc(i.deadline)}</small>`:''}</div>
  <div><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>
  <div class="meta">${fresh(i)?'<span class="new">Новое · </span>':''}${esc([i.country,SRC[i.source]||i.source,i.notice_type].filter(Boolean).join(' · '))}</div>
- ${(isRes(i)||isSpot(i))&&(i.buyer||i.winner)?`<div class="deal">${i.buyer?`<span>Покупатель: <b>${esc(i.buyer)}</b></span>`:''}${i.winner?`<span>Продавец: <b>${esc(i.winner)}</b>${i.winner_country?` (${esc(i.winner_country)})`:''}${i.amount_usd?` · ${money(i.amount_usd)}`:''}</span>`:''}</div>`:''}
+ ${(isRes(i)||isSpot(i))&&(i.buyer||i.winner)?`<div class="deal">${i.buyer?`<span>Покупатель: <b>${esc(i.buyer)}</b></span>`:''}${i.winner?`<span>Продавец: <b>${esc(i.winner)}</b>${i.winner_country?` (${esc(i.winner_country)})`:''}${i.amount_usd?` · ${money(i.amount_usd)}`:''}</span>`:''}${contact(i.contact)}</div>`:''}
  <div class="tags">${i.categories.map(c=>`<span class="tag ${c!=='epc'?'c':''}">${esc(CAT[c]||c)}</span>`).join('')}<span class="tag">${esc(REG[i.region]||'')}</span></div></div></article>`).join('')+(rows.length>300?`<p class="empty">Показаны 300 из ${rows.length}. Уточните поиск.</p>`:'');
 }
 chips(document.getElementById('typ'),TYP,'t');chips(document.getElementById('reg'),REG,'r');chips(document.getElementById('cat'),CAT,'c');render();
