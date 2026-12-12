@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trade Intel</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/intel/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/intel/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Trade Intel">
+<meta name="theme-color" content="#e4002b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#9a9a9a);--line:light-dark(#e2e2e2,#2a2a2a);--red:#e4002b;--chip:light-dark(#f2f2f2,#1c1c1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding-top:env(safe-area-inset-top);background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{border-top:10px solid var(--red);padding:20px max(16px,4vw) 8px}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0;font-weight:800;font-stretch:112%}
+.upd{color:var(--mut);font-size:14px;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:18px max(16px,4vw);border-bottom:2px solid var(--ink)}
+.stat b{display:block;font-size:clamp(30px,6vw,48px);font-weight:800;font-stretch:112%;line-height:1}
+.stat span{font-size:14px;color:var(--mut)}
+.stat.hot b{color:var(--red)}
+.ctl{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px max(16px,4vw);border-bottom:1px solid var(--line);display:grid;gap:10px}
+input[type=search]{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:2px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.row button{flex:none;font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:0;background:var(--chip);color:var(--ink);cursor:pointer}
+.row button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+main{padding:0 max(16px,4vw) 40px}
+.it{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.dt{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}
+.dt small{display:block;font-weight:400;color:var(--mut)}
+.it a{font-weight:600;text-decoration:none;font-size:17px;line-height:1.35}
+.it a:hover{text-decoration:underline}
+.meta{color:var(--mut);font-size:14px;margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:13px;padding:2px 8px;background:var(--chip)}
+.tag.c{background:var(--red);color:#fff}
+.new{color:var(--red);font-weight:700}
+.dl{color:var(--red)}
+.empty{padding:40px 0;color:var(--mut)}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.it{grid-template-columns:minmax(0,1fr)}.dt small{display:inline;margin-inline-start:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Trade Intel</h1><div class="upd" id="upd">Тендеры и проекты: Ближний Восток, Африка, Центральная Азия</div></div></header>
+<section class="stats wrap" id="stats"></section>
+<div class="ctl"><div class="wrap" style="display:grid;gap:10px">
+<input type="search" id="q" placeholder="Поиск: страна, товар, компания" aria-label="Поиск">
+<div class="row" id="reg" role="group" aria-label="Регион"></div>
+<div class="row" id="cat" role="group" aria-label="Категория"></div>
+</div></div>
+<main class="wrap" id="list"></main>
+<script>
+(async()=>{
+const L0=document.getElementById('list');
+const fail=m=>{L0.innerHTML=`<p class="empty">${m}</p>`;};
+let k=(location.hash.match(/k=([\w-]+)/)||[])[1];
+try{if(k)localStorage.setItem('ti-key',k);else k=localStorage.getItem('ti-key')}catch(e){}
+if(!k)return fail('Откройте приложение по вашей личной ссылке.');
+const ub=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
+let D;
+try{L0.innerHTML='<p class="empty">Загрузка…</p>';
+ const blob=await (await fetch('/intel/data.json?t='+Date.now(),{cache:'no-store'})).json();
+ const key=await crypto.subtle.importKey('raw',ub(k),'AES-GCM',false,['decrypt']);
+ const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(blob.iv)},key,ub(blob.ct));
+ D=JSON.parse(new TextDecoder().decode(pt));
+}catch(e){return fail('Не удалось открыть данные. Проверьте ссылку или интернет.')}
+const REG={all:'Все регионы',middle_east:'Ближний Восток',africa:'Африка',central_asia:'Центральная Азия'};
+const CAT={all:'Все категории',grain:'Зерно',vegoil:'Масло',fertilizer:'Удобрения',epc:'EPC / промышленность'};
+const SRC={worldbank:'Всемирный банк',afdb:'AfDB',undp:'ООН (UNDP)',news:'Новости'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Date();const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const ago=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return iso(d)};
+const wk=ago(7),td=iso(today);
+let st={r:'all',c:'all',q:''};
+try{Object.assign(st,JSON.parse(localStorage.getItem('ti-filter')||'{}'))}catch(e){}
+const it=D.items;
+const fresh=i=>(i.first_seen||'').slice(0,10)>=wk;
+const open=i=>i.deadline&&i.deadline>=td;
+const stats=[
+ ['Всего находок',it.length,''],
+ ['Новых за 7 дней',it.filter(fresh).length,'hot'],
+ ['Приём заявок идёт',it.filter(open).length,''],
+ ['По товарам',it.filter(i=>i.categories.some(c=>c!=='epc')).length,''],
+];
+document.getElementById('stats').innerHTML=stats.map(([l,v,c])=>`<div class="stat ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
+if(D.updated){const u=new Date(D.updated);document.getElementById('upd').textContent=`Обновлено ${u.toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})} · Ближний Восток, Африка, Центральная Азия`}
+const chips=(el,map,key)=>{el.innerHTML=Object.entries(map).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${st[key]===k}">${v}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset.k;save();chips(el,map,key);render()}};
+const save=()=>{try{localStorage.setItem('ti-filter',JSON.stringify(st))}catch(e){}};
+const q=document.getElementById('q');q.value=st.q;q.oninput=()=>{st.q=q.value;save();render()};
+function render(){
+ const s=st.q.trim().toLowerCase();
+ const rows=it.filter(i=>(st.r==='all'||i.region===st.r)&&(st.c==='all'||i.categories.includes(st.c))&&(!s||`${i.title} ${i.country} ${i.notice_type}`.toLowerCase().includes(s)));
+ const L=document.getElementById('list');
+ if(!rows.length){L.innerHTML='<p class="empty">Ничего не найдено. Попробуйте снять фильтры.</p>';return}
+ L.innerHTML=rows.slice(0,300).map(i=>`<article class="it"><div class="dt">${esc(i.published||(i.first_seen||'').slice(0,10))}${i.deadline?`<small class="${open(i)?'dl':''}">срок ${esc(i.deadline)}</small>`:''}</div>
+ <div><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>
+ <div class="meta">${fresh(i)?'<span class="new">Новое · </span>':''}${esc([i.country,SRC[i.source]||i.source,i.notice_type].filter(Boolean).join(' · '))}</div>
+ <div class="tags">${i.categories.map(c=>`<span class="tag ${c!=='epc'?'c':''}">${esc(CAT[c]||c)}</span>`).join('')}<span class="tag">${esc(REG[i.region]||'')}</span></div></div></article>`).join('')+(rows.length>300?`<p class="empty">Показаны 300 из ${rows.length}. Уточните поиск.</p>`:'');
+}
+chips(document.getElementById('reg'),REG,'r');chips(document.getElementById('cat'),CAT,'c');render();
+})();
+</script>
+</body>
+</html>
