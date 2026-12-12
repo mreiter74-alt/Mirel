@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trade Intel</title>
-<meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="/intel/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/intel/apple-touch-icon.png">
@@ -44,6 +44,8 @@ main{padding:0 max(16px,4vw) 40px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .tag{font-size:13px;padding:2px 8px;background:var(--chip)}
 .tag.c{background:var(--red);color:#fff}
+.deal{margin-top:6px;font-size:15px;display:grid;gap:2px}
+.deal b{font-weight:700}
 .new{color:var(--red);font-weight:700}
 .dl{color:var(--red)}
 .empty{padding:40px 0;color:var(--mut)}
@@ -55,6 +57,7 @@ main{padding:0 max(16px,4vw) 40px}
 <section class="stats wrap" id="stats"></section>
 <div class="ctl"><div class="wrap" style="display:grid;gap:10px">
 <input type="search" id="q" placeholder="Поиск: страна, товар, компания" aria-label="Поиск">
+<div class="row" id="typ" role="group" aria-label="Тип"></div>
 <div class="row" id="reg" role="group" aria-label="Регион"></div>
 <div class="row" id="cat" role="group" aria-label="Категория"></div>
 </div></div>
@@ -76,12 +79,17 @@ try{L0.innerHTML='<p class="empty">Загрузка…</p>';
 }catch(e){return fail('Не удалось открыть данные. Проверьте ссылку или интернет.')}
 const REG={all:'Все регионы',middle_east:'Ближний Восток',africa:'Африка',central_asia:'Центральная Азия'};
 const CAT={all:'Все категории',grain:'Зерно',vegoil:'Масло',fertilizer:'Удобрения',epc:'EPC / промышленность'};
-const SRC={worldbank:'Всемирный банк',afdb:'AfDB',undp:'ООН (UNDP)',news:'Новости'};
+const SRC={worldbank:'Всемирный банк',worldbank_awards:'Всемирный банк',afdb:'AfDB',press:'Пресса'};
+const TYP={all:'Всё',open:'Тендеры',res:'Итоги',spot:'Спот и фрахт'};
+const isSpot=i=>/^(Спот|Фрахт)/.test(i.notice_type||'');
+const isRes=i=>!isSpot(i)&&(!!i.winner||/^Итог/.test(i.notice_type||''));
+const kind=i=>isSpot(i)?'spot':isRes(i)?'res':'open';
+const money=v=>!v?'':v>=1e6?`$${(v/1e6).toFixed(1)} млн`:`$${Math.round(v/1e3)} тыс.`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=new Date();const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const ago=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return iso(d)};
 const wk=ago(7),td=iso(today);
-let st={r:'all',c:'all',q:''};
+let st={t:'all',r:'all',c:'all',q:''};
 try{Object.assign(st,JSON.parse(localStorage.getItem('ti-filter')||'{}'))}catch(e){}
 const it=D.items;
 const fresh=i=>(i.first_seen||'').slice(0,10)>=wk;
@@ -90,7 +98,7 @@ const stats=[
  ['Всего находок',it.length,''],
  ['Новых за 7 дней',it.filter(fresh).length,'hot'],
  ['Приём заявок идёт',it.filter(open).length,''],
- ['По товарам',it.filter(i=>i.categories.some(c=>c!=='epc')).length,''],
+ ['Итоги и спот',it.filter(i=>isRes(i)||isSpot(i)).length,''],
 ];
 document.getElementById('stats').innerHTML=stats.map(([l,v,c])=>`<div class="stat ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
 if(D.updated){const u=new Date(D.updated);document.getElementById('upd').textContent=`Обновлено ${u.toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})} · Ближний Восток, Африка, Центральная Азия`}
@@ -100,15 +108,16 @@ const save=()=>{try{localStorage.setItem('ti-filter',JSON.stringify(st))}catch(e
 const q=document.getElementById('q');q.value=st.q;q.oninput=()=>{st.q=q.value;save();render()};
 function render(){
  const s=st.q.trim().toLowerCase();
- const rows=it.filter(i=>(st.r==='all'||i.region===st.r)&&(st.c==='all'||i.categories.includes(st.c))&&(!s||`${i.title} ${i.country} ${i.notice_type}`.toLowerCase().includes(s)));
+ const rows=it.filter(i=>(st.t==='all'||kind(i)===st.t)&&(st.r==='all'||i.region===st.r)&&(st.c==='all'||i.categories.includes(st.c))&&(!s||`${i.title} ${i.country} ${i.notice_type} ${i.winner||''} ${i.buyer||''}`.toLowerCase().includes(s)));
  const L=document.getElementById('list');
  if(!rows.length){L.innerHTML='<p class="empty">Ничего не найдено. Попробуйте снять фильтры.</p>';return}
  L.innerHTML=rows.slice(0,300).map(i=>`<article class="it"><div class="dt">${esc(i.published||(i.first_seen||'').slice(0,10))}${i.deadline?`<small class="${open(i)?'dl':''}">срок ${esc(i.deadline)}</small>`:''}</div>
  <div><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>
  <div class="meta">${fresh(i)?'<span class="new">Новое · </span>':''}${esc([i.country,SRC[i.source]||i.source,i.notice_type].filter(Boolean).join(' · '))}</div>
+ ${(isRes(i)||isSpot(i))&&(i.buyer||i.winner)?`<div class="deal">${i.buyer?`<span>Покупатель: <b>${esc(i.buyer)}</b></span>`:''}${i.winner?`<span>Продавец: <b>${esc(i.winner)}</b>${i.winner_country?` (${esc(i.winner_country)})`:''}${i.amount_usd?` · ${money(i.amount_usd)}`:''}</span>`:''}</div>`:''}
  <div class="tags">${i.categories.map(c=>`<span class="tag ${c!=='epc'?'c':''}">${esc(CAT[c]||c)}</span>`).join('')}<span class="tag">${esc(REG[i.region]||'')}</span></div></div></article>`).join('')+(rows.length>300?`<p class="empty">Показаны 300 из ${rows.length}. Уточните поиск.</p>`:'');
 }
-chips(document.getElementById('reg'),REG,'r');chips(document.getElementById('cat'),CAT,'c');render();
+chips(document.getElementById('typ'),TYP,'t');chips(document.getElementById('reg'),REG,'r');chips(document.getElementById('cat'),CAT,'c');render();
 })();
 </script>
 </body>
