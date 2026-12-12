@@ -1,6 +1,6 @@
 <!doctype html><html lang="de"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Mirel Pro Solutions – Industrieversorgung für Zentralasien</title>
-<meta name="description" content="Mirel Pro Solutions Ltd liefert Industrieanlagen, Ersatzteile und Komponenten an Unternehmen in Usbekistan und ganz Zentralasien.">
+<meta name="description" content="Mirel Pro Solutions Ltd liefert Industrieanlagen, Ersatzteile und Komponenten an Unternehmen in Usbekistan und ganz Zentralasien und unterstützt bei der Produktzertifizierung in Usbekistan.">
 <link rel="alternate" hreflang="en" href="https://www.mirelprosolutions.com/">
 <link rel="alternate" hreflang="de" href="https://www.mirelprosolutions.com/de/">
 <link rel="alternate" hreflang="x-default" href="https://www.mirelprosolutions.com/">
@@ -144,6 +144,18 @@ footer{background:var(--band);color:var(--band-ink)}
   .lanes{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nav a{font-size:13px}
 }
+
+/* ---------- Certification ---------- */
+.cert{background:var(--surface);border-block:1px solid var(--line)}
+.cert-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:end}
+.cert-head p{color:var(--muted);max-width:60ch}
+.cert-steps{list-style:none;counter-reset:step;margin:clamp(36px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,32px)}
+.cert-steps li{counter-increment:step;display:grid;gap:8px;align-content:start;padding:22px;border:1px solid var(--line);border-top:3px solid var(--turquoise);background:var(--bg)}
+.cert-steps li::before{content:"0" counter(step);font-family:var(--display);font-size:13px;letter-spacing:.2em;color:var(--gold)}
+.cert-steps h3{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
+.cert-steps p{font-size:15px;color:var(--muted);line-height:1.55}
+@media (max-width:860px){.cert-head{grid-template-columns:minmax(0,1fr)}.cert-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cert-steps{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <header class="hero">
@@ -151,6 +163,7 @@ footer{background:var(--band);color:var(--band-ink)}
   <img src="/assets/hero.jpg" alt="Der Registan-Platz in Samarkand in der Abenddämmerung, mit dem Logo von Mirel Pro Solutions und dem Slogan „Your guide to Central Asia“" width="1906" height="1158">
   <nav class="nav" aria-label="Hauptmenü">
     <a href="#about">Über uns</a>
+    <a href="#certification">Zertifizierung</a>
     <a href="#contact">Kontakt</a>
   </nav>
   <div class="lang" aria-label="Sprache"><a href="/" lang="en" hreflang="en">EN</a><a href="/de/" lang="de" aria-current="true">DE</a></div>
@@ -213,6 +226,24 @@ footer{background:var(--band);color:var(--band-ink)}
         <li><h3>Komponenten</h3><p>Importierte Komponenten für Wartung, Modernisierung und neue Linien.</p></li>
         <li><h3>Sonderanfertigungen</h3><p>Teile nach Maß für bestehende oder neu konstruierte Anlagen.</p></li>
       </ul>
+    </div>
+  </section>
+
+  <section id="certification" class="cert" aria-labelledby="cert-title">
+    <div class="wrap">
+      <div class="cert-head">
+        <div>
+          <p class="eyebrow">Zertifizierung</p>
+          <h2 id="cert-title">Zertifizierung in Usbekistan</h2>
+        </div>
+        <p>Für die meisten Industrieanlagen und Komponenten, die nach Usbekistan eingeführt werden, ist ein Nachweis der Konformität mit den nationalen technischen Vorschriften erforderlich. Wir übernehmen den Zertifizierungsprozess für Sie, damit Ihre Waren ohne Verzögerung verzollt und in Betrieb genommen werden können.</p>
+      </div>
+      <ol class="cert-steps">
+        <li><h3>Anforderungen prüfen</h3><p>Wir klären, welche Konformitätszertifikate oder -erklärungen Ihre Produkte nach usbekischem Recht benötigen.</p></li>
+        <li><h3>Unterlagen</h3><p>Wir beschaffen die technische Dokumentation beim Hersteller und stellen die Antragsunterlagen zusammen.</p></li>
+        <li><h3>Prüfung &amp; Freigabe</h3><p>Wir koordinieren die Prüfungen mit akkreditierten Laboren und begleiten das Verfahren bei der Zertifizierungsstelle bis zur Freigabe.</p></li>
+        <li><h3>Bereit für den Zoll</h3><p>Sie erhalten gültige Zertifikate rechtzeitig für Verzollung und Inbetriebnahme.</p></li>
+      </ol>
     </div>
   </section>
 

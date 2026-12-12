@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Mirel Pro Solutions</title>
-<meta name="description" content="Mirel Pro Solutions Ltd supplies industrial equipment, spare parts and components to enterprises in Uzbekistan and across Central Asia.">
+<meta name="description" content="Mirel Pro Solutions Ltd supplies industrial equipment, spare parts and components to enterprises in Uzbekistan and across Central Asia, and helps with product certification in Uzbekistan.">
 <link rel="alternate" hreflang="en" href="https://www.mirelprosolutions.com/">
 <link rel="alternate" hreflang="de" href="https://www.mirelprosolutions.com/de/">
 <link rel="alternate" hreflang="x-default" href="https://www.mirelprosolutions.com/">
@@ -144,6 +144,18 @@ footer{background:var(--band);color:var(--band-ink)}
   .lanes{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nav a{font-size:13px}
 }
+
+/* ---------- Certification ---------- */
+.cert{background:var(--surface);border-block:1px solid var(--line)}
+.cert-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:end}
+.cert-head p{color:var(--muted);max-width:60ch}
+.cert-steps{list-style:none;counter-reset:step;margin:clamp(36px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,32px)}
+.cert-steps li{counter-increment:step;display:grid;gap:8px;align-content:start;padding:22px;border:1px solid var(--line);border-top:3px solid var(--turquoise);background:var(--bg)}
+.cert-steps li::before{content:"0" counter(step);font-family:var(--display);font-size:13px;letter-spacing:.2em;color:var(--gold)}
+.cert-steps h3{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
+.cert-steps p{font-size:15px;color:var(--muted);line-height:1.55}
+@media (max-width:860px){.cert-head{grid-template-columns:minmax(0,1fr)}.cert-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cert-steps{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <header class="hero">
@@ -151,6 +163,7 @@ footer{background:var(--band);color:var(--band-ink)}
   <img src="/assets/hero.jpg" alt="Registan Square in Samarkand at dusk, with the Mirel Pro Solutions logo and the line “Your guide to Central Asia”" width="1906" height="1158">
   <nav class="nav" aria-label="Main">
     <a href="#about">About Us</a>
+    <a href="#certification">Certification</a>
     <a href="#contact">Contact Us</a>
   </nav>
   <div class="lang" aria-label="Language"><a href="/" lang="en" aria-current="true">EN</a><a href="/de/" lang="de" hreflang="de">DE</a></div>
@@ -213,6 +226,24 @@ footer{background:var(--band);color:var(--band-ink)}
         <li><h3>Components</h3><p>Imported components for maintenance, upgrades and new lines.</p></li>
         <li><h3>Custom products</h3><p>Made-to-order parts for existing or newly designed equipment.</p></li>
       </ul>
+    </div>
+  </section>
+
+  <section id="certification" class="cert" aria-labelledby="cert-title">
+    <div class="wrap">
+      <div class="cert-head">
+        <div>
+          <p class="eyebrow">Certification</p>
+          <h2 id="cert-title">Certification in Uzbekistan</h2>
+        </div>
+        <p>Most industrial equipment and components imported into Uzbekistan need confirmation of conformity with national technical regulations. We take care of the certification process for you, so your goods clear customs and go into operation without delays.</p>
+      </div>
+      <ol class="cert-steps">
+        <li><h3>Requirements check</h3><p>We determine which certificates or declarations of conformity your products need under Uzbek regulations.</p></li>
+        <li><h3>Documents</h3><p>We collect technical documentation from the manufacturer and prepare the application package.</p></li>
+        <li><h3>Testing &amp; approval</h3><p>We coordinate testing with accredited laboratories and work with the certification body until approval.</p></li>
+        <li><h3>Customs-ready</h3><p>You receive valid certificates in time for customs clearance and commissioning.</p></li>
+      </ol>
     </div>
   </section>
 
