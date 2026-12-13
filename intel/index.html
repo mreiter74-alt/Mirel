@@ -105,7 +105,7 @@ const T={
   SRC:{worldbank:'Всемирный банк',worldbank_awards:'Всемирный банк',afdb:'AfDB',press:'Пресса',rss:'Лента прессы'},
   TYP:{all:'Всё',open:'Тендеры',res:'Итоги',spot:'Спот и фрахт',tr:'Трейдеры EuroGrain'},
   st:['Всего находок','Новых за 7 дней','Приём заявок идёт','Итоги и спот'],
-  site:'сайт',cont:'Контакты продавца',who:'Кому писать',role:{seller:'продавец',trader:'трейдер',buyer:'покупатель',likely:'возможный продавец'},to:'Кому',likelyNote:'Продавец в источнике не назван. Возможные продавцы — те, кто продавал в эту страну, и крупные трейдеры из каталога EuroGrain.',find:'найти контакты',mail:'✉ Готовое письмо',cp:'Копировать',cpd:'Скопировано',om:'Открыть в почте',sg:'Ваша подпись',sgp:'Имя, компания, телефон',ml:'Язык письма',bidders:'участникам тендера (трейдерам)',src:'источник',mln:'млн',ths:'тыс.',dl:'срок',nw:'Новое',buy:'Покупатель',sell:'Продавец',
+  site:'сайт',cont:'Контакты продавца',who:'Кому писать',role:{seller:'продавец',trader:'трейдер',buyer:'покупатель',likely:'возможный продавец'},to:'Кому',em:'Email получателя',emp:'вставьте адрес, приложение его запомнит',mine:'сохранён вами',likelyNote:'Продавец в источнике не назван. Возможные продавцы — те, кто продавал в эту страну, и крупные трейдеры из каталога EuroGrain.',find:'найти контакты',mail:'✉ Готовое письмо',cp:'Копировать',cpd:'Скопировано',om:'Открыть в почте',sg:'Ваша подпись',sgp:'Имя, компания, телефон',ml:'Язык письма',bidders:'участникам тендера (трейдерам)',src:'источник',mln:'млн',ths:'тыс.',dl:'срок',nw:'Новое',buy:'Покупатель',sell:'Продавец',
   empty:'Ничего не найдено. Попробуйте снять фильтры.',trs:(n,l)=>`Трейдеры из каталога EuroGrain 2026: ${n}. В сделках упоминаются: ${l||'пока никто'}. Остальные пока не встречались в открытых источниках по региону.`,more:n=>`Показаны 300 из ${n}. Уточните поиск.`,NT:{}},
  en:{loc:'en-GB',regs:'Middle East, Africa, Central Asia',sub:'Tenders and projects',upd:'Updated',q:'Search: country, commodity, company',qa:'Search',gt:'Type',gr:'Region',gc:'Category',
   REG:{all:'All regions',gts:'★ Intertek GTS countries',middle_east:'Middle East',africa:'Africa',central_asia:'Central Asia'},
@@ -113,7 +113,7 @@ const T={
   SRC:{worldbank:'World Bank',worldbank_awards:'World Bank',afdb:'AfDB',press:'Press',rss:'Press feed'},
   TYP:{all:'All',open:'Tenders',res:'Results',spot:'Spot & freight',tr:'EuroGrain traders'},
   st:['Total found','New in 7 days','Open for bids','Results & spot'],
-  site:'website',cont:'Seller contacts',who:'Who to contact',role:{seller:'seller',trader:'trader',buyer:'buyer',likely:'possible seller'},to:'To',likelyNote:'The source names no seller. Possible sellers: companies that sold to this country before, and large EuroGrain catalog traders.',find:'find contacts',mail:'✉ Ready-made email',cp:'Copy',cpd:'Copied',om:'Open in mail app',sg:'Your signature',sgp:'Name, company, phone',ml:'Email language',bidders:'tender bidders (traders)',src:'source',mln:'M',ths:'K',dl:'due',nw:'New',buy:'Buyer',sell:'Seller',
+  site:'website',cont:'Seller contacts',who:'Who to contact',role:{seller:'seller',trader:'trader',buyer:'buyer',likely:'possible seller'},to:'To',em:'Recipient email',emp:'paste the address, the app will remember it',mine:'saved by you',likelyNote:'The source names no seller. Possible sellers: companies that sold to this country before, and large EuroGrain catalog traders.',find:'find contacts',mail:'✉ Ready-made email',cp:'Copy',cpd:'Copied',om:'Open in mail app',sg:'Your signature',sgp:'Name, company, phone',ml:'Email language',bidders:'tender bidders (traders)',src:'source',mln:'M',ths:'K',dl:'due',nw:'New',buy:'Buyer',sell:'Seller',
   empty:'Nothing found. Try clearing the filters.',trs:(n,l)=>`Traders from the EuroGrain 2026 catalogue: ${n}. Named in deals: ${l||'none yet'}. The others have not yet appeared in open sources for the region.`,more:n=>`Showing 300 of ${n}. Refine your search.`,
   NT:{'Итог тендера':'Tender result','Итог: контракт заключён':'Result: contract awarded','Тендер':'Tender','Спот':'Spot','Фрахт':'Freight'}}
 };
@@ -124,6 +124,8 @@ const isSpot=i=>/^(Спот|Фрахт)/.test(i.notice_type||'');
 const isRes=i=>!isSpot(i)&&(!!i.winner||/^Итог/.test(i.notice_type||''));
 const kind=i=>isSpot(i)?'spot':isRes(i)?'res':'open';
 const trs=i=>i.traders||[];
+const MK='ti-mails';const mails=()=>{try{return JSON.parse(localStorage.getItem(MK)||'{}')}catch(_){return {}}};const mkey=n=>String(n||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const okMail=e=>/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(e||'');
 const safeUrl=u=>/^https?:\/\//.test(u||'')?u:'';
 const contact=c=>{if(!c)return '';const w=safeUrl(c.website),src=safeUrl(c.source);const bits=[w?`<a href="${esc(w)}" target="_blank" rel="noopener">${t.site}</a>`:'',c.email?esc(c.email):'',c.phone?esc(c.phone):'',c.address?esc(c.address):''].filter(Boolean);return bits.length?`<span>${t.cont}: ${bits.join(' · ')}${src?` <a href="${esc(src)}" target="_blank" rel="noopener">(${t.src})</a>`:''}</span>`:''};
 const firstC=i=>(i.parties||[]).find(p=>p.contact)||null;
@@ -131,6 +133,7 @@ const target=i=>(i.parties||[]).find(p=>p.role!=='buyer')||null;
 const who=i=>{const ps=i.parties||[];if(!ps.length&&!open(i))return '';
  const rows=ps.map(p=>{const c=p.contact,w=c&&safeUrl(c.website),src=c&&safeUrl(c.source);
   const bits=c?[w?`<a href="${esc(w)}" target="_blank" rel="noopener">${t.site}</a>`:'',c.email?`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:'',c.phone?esc(c.phone):'',c.address?esc(c.address):''].filter(Boolean):[];
+  const sv=!(c&&c.email)&&mails()[mkey(p.name)];if(sv&&okMail(sv))bits.push(`<a href="mailto:${esc(sv)}">${esc(sv)}</a> <small>(${t.mine})</small>`);
   const q=encodeURIComponent(`${p.name} ${p.role==='buyer'?(i.country||''):''} contact email`);
   return `<span><b>${esc(p.name)}</b> <small>(${t.role[p.role]})</small> — ${bits.length?bits.join(' · '):`<a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">${t.find}</a>`}</span>`}).join('');
  const bid=!ps.some(p=>p.role!=='buyer')&&open(i)?`<span>${t.bidders}</span>`:'';
@@ -156,16 +159,18 @@ document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matche
  const box=document.createElement('div');box.className='mbox';
  box.innerHTML=`<div class="bar"><span>${t.ml}:</span><button type="button" data-ml="en">EN</button><button type="button" data-ml="ru">RU</button></div>
  <label>${t.to}<select class="to">${(i.parties||[]).map((p,n)=>`<option value="${n}">${esc(p.name)} (${t.role[p.role]})</option>`).join('')}<option value="-1">—</option></select></label>
+ <label>${t.em}<input type="email" class="em" inputmode="email" autocomplete="off" placeholder="${t.emp}"></label>
  <label>${t.sg}<input type="text" class="sg" placeholder="${t.sgp}"></label><input type="text" class="sj" aria-label="Subject"><textarea aria-label="Email"></textarea>
  <div class="bar"><button type="button" class="cp">${t.cp}</button><a class="btn om" href="#">${t.om}</a></div>`;
  d.appendChild(box);const sg=box.querySelector('.sg'),sj=box.querySelector('.sj'),ta=box.querySelector('textarea'),om=box.querySelector('.om');sg.value=sign;
  const sel=box.querySelector('.to'),ps=i.parties||[],t0=target(i);sel.value=String(t0?ps.indexOf(t0):ps.length?0:-1);
- const rcp=()=>sel.value==='-1'?null:ps[+sel.value]||null;let to={};
- const fill=()=>{const p=rcp();to=(p&&p.contact)||{};const m=letter(i,mlang,sg.value.trim(),p);sj.value=m.s;ta.value=m.b;box.querySelectorAll('[data-ml]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ml===mlang));upd()};
- const upd=()=>{om.href=`mailto:${encodeURIComponent(to.email||'')}?subject=${encodeURIComponent(sj.value)}&body=${encodeURIComponent(ta.value)}`};
+ const rcp=()=>sel.value==='-1'?null:ps[+sel.value]||null;const em=box.querySelector('.em');
+ const fill=()=>{const p=rcp();const c=(p&&p.contact)||{};em.value=c.email||(p&&mails()[mkey(p.name)])||'';const m=letter(i,mlang,sg.value.trim(),p);sj.value=m.s;ta.value=m.b;box.querySelectorAll('[data-ml]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ml===mlang));upd()};
+ const upd=()=>{const a=em.value.trim();om.href=`mailto:${okMail(a)?encodeURIComponent(a):''}?subject=${encodeURIComponent(sj.value)}&body=${encodeURIComponent(ta.value)}`};
  box.addEventListener('click',ev=>{const b=ev.target.closest('[data-ml]');if(b){mlang=b.dataset.ml;fill()}
   if(ev.target.closest('.cp')){const txt=`${sj.value}\n\n${ta.value}`;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{ev.target.textContent=t.cpd;setTimeout(()=>ev.target.textContent=t.cp,1500)}).catch(()=>{ta.select()})}});
  sel.addEventListener('change',fill);sg.addEventListener('change',()=>{try{localStorage.setItem('ti-sign',sg.value.trim())}catch(_){}fill()});
+ em.addEventListener('input',upd);em.addEventListener('change',()=>{const p=rcp(),a=em.value.trim();if(!p||(p.contact&&p.contact.email))return;const m=mails(),k=mkey(p.name);if(okMail(a))m[k]=a;else if(!a)delete m[k];else return;try{localStorage.setItem(MK,JSON.stringify(m))}catch(_){}});
  sj.addEventListener('input',upd);ta.addEventListener('input',upd);fill()},true);
 const money=v=>!v?'':v>=1e6?`$${(v/1e6).toFixed(1)} ${t.mln}`:`$${Math.round(v/1e3)} ${t.ths}`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
