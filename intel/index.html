@@ -58,6 +58,7 @@ details.mail summary{cursor:pointer;display:inline-block;font-weight:700;min-hei
 details.mail summary::-webkit-details-marker{display:none}
 .mbox{border:2px solid var(--ink);padding:12px;margin-top:8px;display:grid;gap:8px}
 .mbox textarea{width:100%;min-height:300px;font:inherit;font-size:15px;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.mbox select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;display:block;margin-top:4px}
 .mbox input{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 .mbox .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .mbox button,.mbox a.btn{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:0;background:var(--chip);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
@@ -104,7 +105,7 @@ const T={
   SRC:{worldbank:'Всемирный банк',worldbank_awards:'Всемирный банк',afdb:'AfDB',press:'Пресса',rss:'Лента прессы'},
   TYP:{all:'Всё',open:'Тендеры',res:'Итоги',spot:'Спот и фрахт',tr:'Трейдеры EuroGrain'},
   st:['Всего находок','Новых за 7 дней','Приём заявок идёт','Итоги и спот'],
-  site:'сайт',cont:'Контакты продавца',who:'Кому писать',role:{seller:'продавец',trader:'трейдер',buyer:'покупатель'},find:'найти контакты',mail:'✉ Готовое письмо',cp:'Копировать',cpd:'Скопировано',om:'Открыть в почте',sg:'Ваша подпись',sgp:'Имя, компания, телефон',ml:'Язык письма',bidders:'участникам тендера (трейдерам)',src:'источник',mln:'млн',ths:'тыс.',dl:'срок',nw:'Новое',buy:'Покупатель',sell:'Продавец',
+  site:'сайт',cont:'Контакты продавца',who:'Кому писать',role:{seller:'продавец',trader:'трейдер',buyer:'покупатель',likely:'возможный продавец'},to:'Кому',likelyNote:'Продавец в источнике не назван. Возможные продавцы — те, кто продавал в эту страну, и крупные трейдеры из каталога EuroGrain.',find:'найти контакты',mail:'✉ Готовое письмо',cp:'Копировать',cpd:'Скопировано',om:'Открыть в почте',sg:'Ваша подпись',sgp:'Имя, компания, телефон',ml:'Язык письма',bidders:'участникам тендера (трейдерам)',src:'источник',mln:'млн',ths:'тыс.',dl:'срок',nw:'Новое',buy:'Покупатель',sell:'Продавец',
   empty:'Ничего не найдено. Попробуйте снять фильтры.',trs:(n,l)=>`Трейдеры из каталога EuroGrain 2026: ${n}. В сделках упоминаются: ${l||'пока никто'}. Остальные пока не встречались в открытых источниках по региону.`,more:n=>`Показаны 300 из ${n}. Уточните поиск.`,NT:{}},
  en:{loc:'en-GB',regs:'Middle East, Africa, Central Asia',sub:'Tenders and projects',upd:'Updated',q:'Search: country, commodity, company',qa:'Search',gt:'Type',gr:'Region',gc:'Category',
   REG:{all:'All regions',gts:'★ Intertek GTS countries',middle_east:'Middle East',africa:'Africa',central_asia:'Central Asia'},
@@ -112,7 +113,7 @@ const T={
   SRC:{worldbank:'World Bank',worldbank_awards:'World Bank',afdb:'AfDB',press:'Press',rss:'Press feed'},
   TYP:{all:'All',open:'Tenders',res:'Results',spot:'Spot & freight',tr:'EuroGrain traders'},
   st:['Total found','New in 7 days','Open for bids','Results & spot'],
-  site:'website',cont:'Seller contacts',who:'Who to contact',role:{seller:'seller',trader:'trader',buyer:'buyer'},find:'find contacts',mail:'✉ Ready-made email',cp:'Copy',cpd:'Copied',om:'Open in mail app',sg:'Your signature',sgp:'Name, company, phone',ml:'Email language',bidders:'tender bidders (traders)',src:'source',mln:'M',ths:'K',dl:'due',nw:'New',buy:'Buyer',sell:'Seller',
+  site:'website',cont:'Seller contacts',who:'Who to contact',role:{seller:'seller',trader:'trader',buyer:'buyer',likely:'possible seller'},to:'To',likelyNote:'The source names no seller. Possible sellers: companies that sold to this country before, and large EuroGrain catalog traders.',find:'find contacts',mail:'✉ Ready-made email',cp:'Copy',cpd:'Copied',om:'Open in mail app',sg:'Your signature',sgp:'Name, company, phone',ml:'Email language',bidders:'tender bidders (traders)',src:'source',mln:'M',ths:'K',dl:'due',nw:'New',buy:'Buyer',sell:'Seller',
   empty:'Nothing found. Try clearing the filters.',trs:(n,l)=>`Traders from the EuroGrain 2026 catalogue: ${n}. Named in deals: ${l||'none yet'}. The others have not yet appeared in open sources for the region.`,more:n=>`Showing 300 of ${n}. Refine your search.`,
   NT:{'Итог тендера':'Tender result','Итог: контракт заключён':'Result: contract awarded','Тендер':'Tender','Спот':'Spot','Фрахт':'Freight'}}
 };
@@ -133,35 +134,38 @@ const who=i=>{const ps=i.parties||[];if(!ps.length&&!open(i))return '';
   const q=encodeURIComponent(`${p.name} ${p.role==='buyer'?(i.country||''):''} contact email`);
   return `<span><b>${esc(p.name)}</b> <small>(${t.role[p.role]})</small> — ${bits.length?bits.join(' · '):`<a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">${t.find}</a>`}</span>`}).join('');
  const bid=!ps.some(p=>p.role!=='buyer')&&open(i)?`<span>${t.bidders}</span>`:'';
- return `<div class="who"><small>${t.who}:</small>${rows}${bid}</div>`};
+ const ln=ps.some(p=>p.role==='likely')?`<small>${t.likelyNote}</small>`:'';
+ return `<div class="who"><small>${t.who}:</small>${rows}${bid}${ln}</div>`};
 const SV={en:{grain:'pre-shipment inspection, sampling and laboratory analysis, draft survey and hold cleanliness inspection',vegoil:'pre-shipment inspection, sampling and laboratory analysis, tank and hold inspection and quantity survey',fertilizer:'pre-shipment inspection, sampling and laboratory analysis, weight and draft survey',epc:'vendor inspection, expediting and QA/QC of equipment and materials'},
  ru:{grain:'инспекцию перед отгрузкой, отбор проб и лабораторный анализ, драфт-сюрвей и проверку чистоты трюмов',vegoil:'инспекцию перед отгрузкой, отбор проб и лабораторный анализ, проверку танков и трюмов, контроль количества',fertilizer:'инспекцию перед отгрузкой, отбор проб и лабораторный анализ, контроль веса и драфт-сюрвей',epc:'инспекцию у поставщиков, экспедирование и контроль качества оборудования и материалов'}};
-function letter(i,L,sign){const p=target(i),nm=p?p.name:'',cat=i.categories[0]||'grain',sv=SV[L][cat]||SV[L].grain,ctry=i.country||'',res=(isRes(i)||isSpot(i))&&!!nm,
+function letter(i,L,sign,p){p=p===undefined?target(i):p;const nm=p&&p.role!=='buyer'?p.name:(p?p.name:''),lk=p&&p.role==='likely',cat=i.categories[0]||'grain',sv=SV[L][cat]||SV[L].grain,ctry=i.country||'',res=(isRes(i)||isSpot(i))&&!!nm&&p.role==='seller',done=(isRes(i)||isSpot(i))&&!res,by=!!p&&p.role==='buyer',
  dl=i.deadline&&open(i)?i.deadline:'',buyer=i.buyer||'';
  if(L==='en'){const gts=i.focus?` and, where required, the import conformity certificate for ${ctry} (Intertek Government & Trade Services programme)`:'';
-  const subj=res?`Inspection for your shipment to ${ctry||'destination'}`:`Inspection services for the ${buyer||ctry} tender`;
-  const open1=res&&nm?`I saw that ${nm} is named in "${i.title}". Congratulations.`:`I am writing about "${i.title}"${dl?`, with offers due on ${dl}`:''}.`;
-  const offer=res?`For this cargo we can provide ${sv}${gts}, with inspectors at the loading port at short notice.`:`If you take part, we can provide ${sv}${gts} for the cargoes you ship to ${ctry||'the buyer'}.`;
+  const subj=by?`Independent inspection of your ${buyer?'':'grain '}purchases`:res?`Inspection for your shipment to ${ctry||'destination'}`:`Inspection services for the ${buyer||ctry} tender`;
+  const open1=res?`I saw that ${nm} is named in "${i.title}". Congratulations.`:done?`I am writing about "${i.title}".`:`I am writing about "${i.title}"${dl?`, with offers due on ${dl}`:''}.`;
+  const offer=by?`On your behalf we can provide ${sv} at the loading port, as well as quality and quantity checks on arrival.`:res?`For this cargo we can provide ${sv}${gts}, with inspectors at the loading port at short notice.`:done?`If your company is among the suppliers of this purchase, we can provide ${sv}${gts}, with inspectors at the loading port at short notice.`:`If you take part, we can provide ${sv}${gts} for the cargoes you ship to ${ctry||'the buyer'}.`;
   return {s:subj,b:`${nm?`Dear ${nm} team,`:'Dear Sir or Madam,'}\n\n${open1}\n\n${offer}\n\nWould you be available for a short call this week to discuss the cargo, the load port and timing?\n\nSource: ${i.url}\n\nBest regards,\n${sign||'[Name, company, phone]'}`}}
  const gts=i.focus?`, а при необходимости — сертификат соответствия для ввоза в ${ctry} по программе Intertek Government & Trade Services`:'';
- const subj=res?`Инспекция груза: поставка ${ctry?'в '+ctry:''}`.trim():`Инспекционные услуги для тендера ${buyer||ctry}`;
- const open1=res&&nm?`Мы увидели, что ${nm} упоминается в сообщении «${i.title}». Поздравляем!`:`Пишу по поводу «${i.title}»${dl?`, приём предложений до ${dl}`:''}.`;
- const offer=res?`Для этой партии мы можем провести ${sv}${gts}. Инспекторов в порту погрузки организуем в короткий срок.`:`Если вы участвуете, мы можем провести ${sv}${gts} для партий, которые вы будете отгружать в ${ctry||'адрес покупателя'}.`;
+ const subj=by?`Независимая инспекция закупаемых партий`:res?`Инспекция груза: поставка ${ctry?'в '+ctry:''}`.trim():`Инспекционные услуги для тендера ${buyer||ctry}`;
+ const open1=res?`Мы увидели, что ${nm} упоминается в сообщении «${i.title}». Поздравляем!`:done?`Пишу по поводу «${i.title}».`:`Пишу по поводу «${i.title}»${dl?`, приём предложений до ${dl}`:''}.`;
+ const offer=by?`По вашему поручению мы можем провести ${sv} в порту погрузки, а также контроль качества и количества по прибытии.`:res?`Для этой партии мы можем провести ${sv}${gts}. Инспекторов в порту погрузки организуем в короткий срок.`:done?`Если ваша компания среди поставщиков по этой закупке, мы можем провести ${sv}${gts}. Инспекторов в порту погрузки организуем в короткий срок.`:`Если вы участвуете, мы можем провести ${sv}${gts} для партий, которые вы будете отгружать в ${ctry||'адрес покупателя'}.`;
  return {s:subj,b:`${nm?`Уважаемые коллеги из ${nm},`:'Добрый день,'}\n\n${open1}\n\n${offer}\n\nУдобно ли вам созвониться на этой неделе и обсудить груз, порт погрузки и сроки?\n\nИсточник: ${i.url}\n\nС уважением,\n${sign||'[Имя, компания, телефон]'}`}}
 let mlang=lang;
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.mail')||!d.open||d.querySelector('.mbox'))return;
  const i=it.find(x=>x.url===d.dataset.k);if(!i)return;let sign='';try{sign=localStorage.getItem('ti-sign')||''}catch(_){}
  const box=document.createElement('div');box.className='mbox';
  box.innerHTML=`<div class="bar"><span>${t.ml}:</span><button type="button" data-ml="en">EN</button><button type="button" data-ml="ru">RU</button></div>
+ <label>${t.to}<select class="to">${(i.parties||[]).map((p,n)=>`<option value="${n}">${esc(p.name)} (${t.role[p.role]})</option>`).join('')}<option value="-1">—</option></select></label>
  <label>${t.sg}<input type="text" class="sg" placeholder="${t.sgp}"></label><input type="text" class="sj" aria-label="Subject"><textarea aria-label="Email"></textarea>
  <div class="bar"><button type="button" class="cp">${t.cp}</button><a class="btn om" href="#">${t.om}</a></div>`;
  d.appendChild(box);const sg=box.querySelector('.sg'),sj=box.querySelector('.sj'),ta=box.querySelector('textarea'),om=box.querySelector('.om');sg.value=sign;
- const to=(firstC(i)||{}).contact||{};
- const fill=()=>{const m=letter(i,mlang,sg.value.trim());sj.value=m.s;ta.value=m.b;box.querySelectorAll('[data-ml]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ml===mlang));upd()};
+ const sel=box.querySelector('.to'),ps=i.parties||[],t0=target(i);sel.value=String(t0?ps.indexOf(t0):ps.length?0:-1);
+ const rcp=()=>sel.value==='-1'?null:ps[+sel.value]||null;let to={};
+ const fill=()=>{const p=rcp();to=(p&&p.contact)||{};const m=letter(i,mlang,sg.value.trim(),p);sj.value=m.s;ta.value=m.b;box.querySelectorAll('[data-ml]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ml===mlang));upd()};
  const upd=()=>{om.href=`mailto:${encodeURIComponent(to.email||'')}?subject=${encodeURIComponent(sj.value)}&body=${encodeURIComponent(ta.value)}`};
  box.addEventListener('click',ev=>{const b=ev.target.closest('[data-ml]');if(b){mlang=b.dataset.ml;fill()}
   if(ev.target.closest('.cp')){const txt=`${sj.value}\n\n${ta.value}`;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{ev.target.textContent=t.cpd;setTimeout(()=>ev.target.textContent=t.cp,1500)}).catch(()=>{ta.select()})}});
- sg.addEventListener('change',()=>{try{localStorage.setItem('ti-sign',sg.value.trim())}catch(_){}fill()});
+ sel.addEventListener('change',fill);sg.addEventListener('change',()=>{try{localStorage.setItem('ti-sign',sg.value.trim())}catch(_){}fill()});
  sj.addEventListener('input',upd);ta.addEventListener('input',upd);fill()},true);
 const money=v=>!v?'':v>=1e6?`$${(v/1e6).toFixed(1)} ${t.mln}`:`$${Math.round(v/1e3)} ${t.ths}`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
