@@ -52,7 +52,7 @@ main{padding:0 max(16px,4vw) 40px}
 .note{font-size:15px;margin-top:6px}
 .who{margin-top:8px;font-size:15px;display:grid;gap:3px}
 .who b{font-weight:700}.who small{color:var(--mut)}
-.it .who a,.it .mbox a{font-size:15px;font-weight:400;text-decoration:underline}
+.it .who a,.it .mbox a,.it .also a{font-size:15px;font-weight:400;text-decoration:underline}
 details.mail{margin-top:8px}
 details.mail summary{cursor:pointer;display:inline-block;font-weight:700;min-height:44px;line-height:44px;padding:0 14px;background:var(--red);color:#fff;list-style:none}
 details.mail summary::-webkit-details-marker{display:none}
@@ -105,7 +105,7 @@ const T={
   SRC:{worldbank:'Всемирный банк',worldbank_awards:'Всемирный банк',afdb:'AfDB',press:'Пресса',rss:'Лента прессы'},
   TYP:{all:'Всё',open:'Тендеры',res:'Итоги',spot:'Спот и фрахт',tr:'Трейдеры EuroGrain'},
   st:['Всего находок','Новых за 7 дней','Приём заявок идёт','Итоги и спот'],
-  site:'сайт',cont:'Контакты продавца',who:'Кому писать',role:{seller:'продавец',trader:'трейдер',buyer:'покупатель',likely:'возможный продавец'},to:'Кому',em:'Email получателя',emp:'вставьте адрес, приложение его запомнит',mine:'сохранён вами',likelyNote:'Продавец в источнике не назван. Возможные продавцы — те, кто продавал в эту страну, и крупные трейдеры из каталога EuroGrain.',find:'найти контакты',mail:'✉ Готовое письмо',cp:'Копировать',cpd:'Скопировано',om:'Открыть в почте',sg:'Ваша подпись',sgp:'Имя, компания, телефон',ml:'Язык письма',bidders:'участникам тендера (трейдерам)',src:'источник',mln:'млн',ths:'тыс.',dl:'срок',nw:'Новое',buy:'Покупатель',sell:'Продавец',
+  site:'сайт',cont:'Контакты продавца',who:'Кому писать',role:{seller:'продавец',trader:'трейдер',buyer:'покупатель',likely:'возможный продавец'},to:'Кому',also:'Ещё источники',em:'Email получателя',emp:'вставьте адрес, приложение его запомнит',mine:'сохранён вами',likelyNote:'Продавец в источнике не назван. Возможные продавцы — те, кто продавал в эту страну, и крупные трейдеры из каталога EuroGrain.',find:'найти контакты',mail:'✉ Готовое письмо',cp:'Копировать',cpd:'Скопировано',om:'Открыть в почте',sg:'Ваша подпись',sgp:'Имя, компания, телефон',ml:'Язык письма',bidders:'участникам тендера (трейдерам)',src:'источник',mln:'млн',ths:'тыс.',dl:'срок',nw:'Новое',buy:'Покупатель',sell:'Продавец',
   empty:'Ничего не найдено. Попробуйте снять фильтры.',trs:(n,l)=>`Трейдеры из каталога EuroGrain 2026: ${n}. В сделках упоминаются: ${l||'пока никто'}. Остальные пока не встречались в открытых источниках по региону.`,more:n=>`Показаны 300 из ${n}. Уточните поиск.`,NT:{}},
  en:{loc:'en-GB',regs:'Middle East, Africa, Central Asia',sub:'Tenders and projects',upd:'Updated',q:'Search: country, commodity, company',qa:'Search',gt:'Type',gr:'Region',gc:'Category',
   REG:{all:'All regions',gts:'★ Intertek GTS countries',middle_east:'Middle East',africa:'Africa',central_asia:'Central Asia'},
@@ -113,7 +113,7 @@ const T={
   SRC:{worldbank:'World Bank',worldbank_awards:'World Bank',afdb:'AfDB',press:'Press',rss:'Press feed'},
   TYP:{all:'All',open:'Tenders',res:'Results',spot:'Spot & freight',tr:'EuroGrain traders'},
   st:['Total found','New in 7 days','Open for bids','Results & spot'],
-  site:'website',cont:'Seller contacts',who:'Who to contact',role:{seller:'seller',trader:'trader',buyer:'buyer',likely:'possible seller'},to:'To',em:'Recipient email',emp:'paste the address, the app will remember it',mine:'saved by you',likelyNote:'The source names no seller. Possible sellers: companies that sold to this country before, and large EuroGrain catalog traders.',find:'find contacts',mail:'✉ Ready-made email',cp:'Copy',cpd:'Copied',om:'Open in mail app',sg:'Your signature',sgp:'Name, company, phone',ml:'Email language',bidders:'tender bidders (traders)',src:'source',mln:'M',ths:'K',dl:'due',nw:'New',buy:'Buyer',sell:'Seller',
+  site:'website',cont:'Seller contacts',who:'Who to contact',role:{seller:'seller',trader:'trader',buyer:'buyer',likely:'possible seller'},to:'To',also:'Also reported by',em:'Recipient email',emp:'paste the address, the app will remember it',mine:'saved by you',likelyNote:'The source names no seller. Possible sellers: companies that sold to this country before, and large EuroGrain catalog traders.',find:'find contacts',mail:'✉ Ready-made email',cp:'Copy',cpd:'Copied',om:'Open in mail app',sg:'Your signature',sgp:'Name, company, phone',ml:'Email language',bidders:'tender bidders (traders)',src:'source',mln:'M',ths:'K',dl:'due',nw:'New',buy:'Buyer',sell:'Seller',
   empty:'Nothing found. Try clearing the filters.',trs:(n,l)=>`Traders from the EuroGrain 2026 catalogue: ${n}. Named in deals: ${l||'none yet'}. The others have not yet appeared in open sources for the region.`,more:n=>`Showing 300 of ${n}. Refine your search.`,
   NT:{'Итог тендера':'Tender result','Итог: контракт заключён':'Result: contract awarded','Тендер':'Tender','Спот':'Spot','Фрахт':'Freight'}}
 };
@@ -215,6 +215,7 @@ function render(){
  ${(isRes(i)||isSpot(i))&&(i.buyer||i.winner)?`<div class="deal">${i.buyer?`<span>${t.buy}: <b>${esc(i.buyer)}</b></span>`:''}${i.winner?`<span>${t.sell}: <b>${esc(i.winner)}</b>${i.winner_country?` (${esc(i.winner_country)})`:''}${i.amount_usd?` · ${money(i.amount_usd)}`:''}</span>`:''}</div>`:''}
  ${who(i)}
  ${(i.source==='press'||i.source==='rss')&&i.description?`<div class="note">${esc(i.description)}</div>`:''}
+ ${i.also&&i.also.length?`<div class="meta also">${t.also}: ${i.also.filter(a=>safeUrl(a.url)).map(a=>`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(SRC[a.name]||a.name)}</a>`).join(' · ')}</div>`:''}
  ${i.parties||open(i)?`<details class="mail" data-k="${esc(i.url)}"><summary>${t.mail}</summary></details>`:''}
  <div class="tags">${i.focus?'<span class="tag gts">★ GTS</span>':''}${trs(i).map(n=>`<span class="tag tr">EuroGrain · ${esc(n)}</span>`).join('')}${i.categories.map(c=>`<span class="tag ${c!=='epc'?'c':''}">${esc(CAT[c]||c)}</span>`).join('')}<span class="tag">${esc(REG[i.region]||'')}</span></div></div></article>`).join('')+(rows.length>300?`<p class="empty">${t.more(rows.length)}</p>`:'');
 }
