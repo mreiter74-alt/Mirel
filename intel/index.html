@@ -50,6 +50,18 @@ main{padding:0 max(16px,4vw) 40px}
 .dl{color:var(--red)}
 .empty{padding:40px 0;color:var(--mut)}
 .note{font-size:15px;margin-top:6px}
+.who{margin-top:8px;font-size:15px;display:grid;gap:3px}
+.who b{font-weight:700}.who small{color:var(--mut)}
+.it .who a,.it .mbox a{font-size:15px;font-weight:400;text-decoration:underline}
+details.mail{margin-top:8px}
+details.mail summary{cursor:pointer;display:inline-block;font-weight:700;min-height:44px;line-height:44px;padding:0 14px;background:var(--red);color:#fff;list-style:none}
+details.mail summary::-webkit-details-marker{display:none}
+.mbox{border:2px solid var(--ink);padding:12px;margin-top:8px;display:grid;gap:8px}
+.mbox textarea{width:100%;min-height:300px;font:inherit;font-size:15px;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.mbox input{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.mbox .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mbox button,.mbox a.btn{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:0;background:var(--chip);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.mbox button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .tag.gts{background:#16224a;color:#f2c86b;font-weight:700}
 .tag.tr{background:var(--bg);box-shadow:inset 0 0 0 2px var(--red);color:var(--ink);font-weight:600}
 .trs{margin:16px 0 0;padding:12px 14px;background:var(--chip);font-size:15px}
@@ -92,7 +104,7 @@ const T={
   SRC:{worldbank:'Всемирный банк',worldbank_awards:'Всемирный банк',afdb:'AfDB',press:'Пресса',rss:'Лента прессы'},
   TYP:{all:'Всё',open:'Тендеры',res:'Итоги',spot:'Спот и фрахт',tr:'Трейдеры EuroGrain'},
   st:['Всего находок','Новых за 7 дней','Приём заявок идёт','Итоги и спот'],
-  site:'сайт',cont:'Контакты продавца',src:'источник',mln:'млн',ths:'тыс.',dl:'срок',nw:'Новое',buy:'Покупатель',sell:'Продавец',
+  site:'сайт',cont:'Контакты продавца',who:'Кому писать',role:{seller:'продавец',trader:'трейдер',buyer:'покупатель'},find:'найти контакты',mail:'✉ Готовое письмо',cp:'Копировать',cpd:'Скопировано',om:'Открыть в почте',sg:'Ваша подпись',sgp:'Имя, компания, телефон',ml:'Язык письма',bidders:'участникам тендера (трейдерам)',src:'источник',mln:'млн',ths:'тыс.',dl:'срок',nw:'Новое',buy:'Покупатель',sell:'Продавец',
   empty:'Ничего не найдено. Попробуйте снять фильтры.',trs:(n,l)=>`Трейдеры из каталога EuroGrain 2026: ${n}. В сделках упоминаются: ${l||'пока никто'}. Остальные пока не встречались в открытых источниках по региону.`,more:n=>`Показаны 300 из ${n}. Уточните поиск.`,NT:{}},
  en:{loc:'en-GB',regs:'Middle East, Africa, Central Asia',sub:'Tenders and projects',upd:'Updated',q:'Search: country, commodity, company',qa:'Search',gt:'Type',gr:'Region',gc:'Category',
   REG:{all:'All regions',gts:'★ Intertek GTS countries',middle_east:'Middle East',africa:'Africa',central_asia:'Central Asia'},
@@ -100,7 +112,7 @@ const T={
   SRC:{worldbank:'World Bank',worldbank_awards:'World Bank',afdb:'AfDB',press:'Press',rss:'Press feed'},
   TYP:{all:'All',open:'Tenders',res:'Results',spot:'Spot & freight',tr:'EuroGrain traders'},
   st:['Total found','New in 7 days','Open for bids','Results & spot'],
-  site:'website',cont:'Seller contacts',src:'source',mln:'M',ths:'K',dl:'due',nw:'New',buy:'Buyer',sell:'Seller',
+  site:'website',cont:'Seller contacts',who:'Who to contact',role:{seller:'seller',trader:'trader',buyer:'buyer'},find:'find contacts',mail:'✉ Ready-made email',cp:'Copy',cpd:'Copied',om:'Open in mail app',sg:'Your signature',sgp:'Name, company, phone',ml:'Email language',bidders:'tender bidders (traders)',src:'source',mln:'M',ths:'K',dl:'due',nw:'New',buy:'Buyer',sell:'Seller',
   empty:'Nothing found. Try clearing the filters.',trs:(n,l)=>`Traders from the EuroGrain 2026 catalogue: ${n}. Named in deals: ${l||'none yet'}. The others have not yet appeared in open sources for the region.`,more:n=>`Showing 300 of ${n}. Refine your search.`,
   NT:{'Итог тендера':'Tender result','Итог: контракт заключён':'Result: contract awarded','Тендер':'Tender','Спот':'Spot','Фрахт':'Freight'}}
 };
@@ -113,6 +125,44 @@ const kind=i=>isSpot(i)?'spot':isRes(i)?'res':'open';
 const trs=i=>i.traders||[];
 const safeUrl=u=>/^https?:\/\//.test(u||'')?u:'';
 const contact=c=>{if(!c)return '';const w=safeUrl(c.website),src=safeUrl(c.source);const bits=[w?`<a href="${esc(w)}" target="_blank" rel="noopener">${t.site}</a>`:'',c.email?esc(c.email):'',c.phone?esc(c.phone):'',c.address?esc(c.address):''].filter(Boolean);return bits.length?`<span>${t.cont}: ${bits.join(' · ')}${src?` <a href="${esc(src)}" target="_blank" rel="noopener">(${t.src})</a>`:''}</span>`:''};
+const firstC=i=>(i.parties||[]).find(p=>p.contact)||null;
+const target=i=>(i.parties||[]).find(p=>p.role!=='buyer')||null;
+const who=i=>{const ps=i.parties||[];if(!ps.length&&!open(i))return '';
+ const rows=ps.map(p=>{const c=p.contact,w=c&&safeUrl(c.website),src=c&&safeUrl(c.source);
+  const bits=c?[w?`<a href="${esc(w)}" target="_blank" rel="noopener">${t.site}</a>`:'',c.email?`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:'',c.phone?esc(c.phone):'',c.address?esc(c.address):''].filter(Boolean):[];
+  const q=encodeURIComponent(`${p.name} ${p.role==='buyer'?(i.country||''):''} contact email`);
+  return `<span><b>${esc(p.name)}</b> <small>(${t.role[p.role]})</small> — ${bits.length?bits.join(' · '):`<a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">${t.find}</a>`}</span>`}).join('');
+ const bid=!ps.some(p=>p.role!=='buyer')&&open(i)?`<span>${t.bidders}</span>`:'';
+ return `<div class="who"><small>${t.who}:</small>${rows}${bid}</div>`};
+const SV={en:{grain:'pre-shipment inspection, sampling and laboratory analysis, draft survey and hold cleanliness inspection',vegoil:'pre-shipment inspection, sampling and laboratory analysis, tank and hold inspection and quantity survey',fertilizer:'pre-shipment inspection, sampling and laboratory analysis, weight and draft survey',epc:'vendor inspection, expediting and QA/QC of equipment and materials'},
+ ru:{grain:'инспекцию перед отгрузкой, отбор проб и лабораторный анализ, драфт-сюрвей и проверку чистоты трюмов',vegoil:'инспекцию перед отгрузкой, отбор проб и лабораторный анализ, проверку танков и трюмов, контроль количества',fertilizer:'инспекцию перед отгрузкой, отбор проб и лабораторный анализ, контроль веса и драфт-сюрвей',epc:'инспекцию у поставщиков, экспедирование и контроль качества оборудования и материалов'}};
+function letter(i,L,sign){const p=target(i),nm=p?p.name:'',cat=i.categories[0]||'grain',sv=SV[L][cat]||SV[L].grain,ctry=i.country||'',res=(isRes(i)||isSpot(i))&&!!nm,
+ dl=i.deadline&&open(i)?i.deadline:'',buyer=i.buyer||'';
+ if(L==='en'){const gts=i.focus?` and, where required, the import conformity certificate for ${ctry} (Intertek Government & Trade Services programme)`:'';
+  const subj=res?`Inspection for your shipment to ${ctry||'destination'}`:`Inspection services for the ${buyer||ctry} tender`;
+  const open1=res&&nm?`I saw that ${nm} is named in "${i.title}". Congratulations.`:`I am writing about "${i.title}"${dl?`, with offers due on ${dl}`:''}.`;
+  const offer=res?`For this cargo we can provide ${sv}${gts}, with inspectors at the loading port at short notice.`:`If you take part, we can provide ${sv}${gts} for the cargoes you ship to ${ctry||'the buyer'}.`;
+  return {s:subj,b:`${nm?`Dear ${nm} team,`:'Dear Sir or Madam,'}\n\n${open1}\n\n${offer}\n\nWould you be available for a short call this week to discuss the cargo, the load port and timing?\n\nSource: ${i.url}\n\nBest regards,\n${sign||'[Name, company, phone]'}`}}
+ const gts=i.focus?`, а при необходимости — сертификат соответствия для ввоза в ${ctry} по программе Intertek Government & Trade Services`:'';
+ const subj=res?`Инспекция груза: поставка ${ctry?'в '+ctry:''}`.trim():`Инспекционные услуги для тендера ${buyer||ctry}`;
+ const open1=res&&nm?`Мы увидели, что ${nm} упоминается в сообщении «${i.title}». Поздравляем!`:`Пишу по поводу «${i.title}»${dl?`, приём предложений до ${dl}`:''}.`;
+ const offer=res?`Для этой партии мы можем провести ${sv}${gts}. Инспекторов в порту погрузки организуем в короткий срок.`:`Если вы участвуете, мы можем провести ${sv}${gts} для партий, которые вы будете отгружать в ${ctry||'адрес покупателя'}.`;
+ return {s:subj,b:`${nm?`Уважаемые коллеги из ${nm},`:'Добрый день,'}\n\n${open1}\n\n${offer}\n\nУдобно ли вам созвониться на этой неделе и обсудить груз, порт погрузки и сроки?\n\nИсточник: ${i.url}\n\nС уважением,\n${sign||'[Имя, компания, телефон]'}`}}
+let mlang=lang;
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.mail')||!d.open||d.querySelector('.mbox'))return;
+ const i=it.find(x=>x.url===d.dataset.k);if(!i)return;let sign='';try{sign=localStorage.getItem('ti-sign')||''}catch(_){}
+ const box=document.createElement('div');box.className='mbox';
+ box.innerHTML=`<div class="bar"><span>${t.ml}:</span><button type="button" data-ml="en">EN</button><button type="button" data-ml="ru">RU</button></div>
+ <label>${t.sg}<input type="text" class="sg" placeholder="${t.sgp}"></label><input type="text" class="sj" aria-label="Subject"><textarea aria-label="Email"></textarea>
+ <div class="bar"><button type="button" class="cp">${t.cp}</button><a class="btn om" href="#">${t.om}</a></div>`;
+ d.appendChild(box);const sg=box.querySelector('.sg'),sj=box.querySelector('.sj'),ta=box.querySelector('textarea'),om=box.querySelector('.om');sg.value=sign;
+ const to=(firstC(i)||{}).contact||{};
+ const fill=()=>{const m=letter(i,mlang,sg.value.trim());sj.value=m.s;ta.value=m.b;box.querySelectorAll('[data-ml]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ml===mlang));upd()};
+ const upd=()=>{om.href=`mailto:${encodeURIComponent(to.email||'')}?subject=${encodeURIComponent(sj.value)}&body=${encodeURIComponent(ta.value)}`};
+ box.addEventListener('click',ev=>{const b=ev.target.closest('[data-ml]');if(b){mlang=b.dataset.ml;fill()}
+  if(ev.target.closest('.cp')){const txt=`${sj.value}\n\n${ta.value}`;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{ev.target.textContent=t.cpd;setTimeout(()=>ev.target.textContent=t.cp,1500)}).catch(()=>{ta.select()})}});
+ sg.addEventListener('change',()=>{try{localStorage.setItem('ti-sign',sg.value.trim())}catch(_){}fill()});
+ sj.addEventListener('input',upd);ta.addEventListener('input',upd);fill()},true);
 const money=v=>!v?'':v>=1e6?`$${(v/1e6).toFixed(1)} ${t.mln}`:`$${Math.round(v/1e3)} ${t.ths}`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=new Date();const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -153,8 +203,10 @@ function render(){
  L.innerHTML=pre+rows.slice(0,300).map(i=>`<article class="it"><div class="dt">${esc(i.published||(i.first_seen||'').slice(0,10))}${i.deadline?`<small class="${open(i)?'dl':''}">${t.dl} ${esc(i.deadline)}</small>`:''}</div>
  <div><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>
  <div class="meta">${fresh(i)?`<span class="new">${t.nw} · </span>`:''}${esc([i.country,SRC[i.source]||i.source,nt(i.notice_type)].filter(Boolean).join(' · '))}</div>
- ${(isRes(i)||isSpot(i))&&(i.buyer||i.winner)?`<div class="deal">${i.buyer?`<span>${t.buy}: <b>${esc(i.buyer)}</b></span>`:''}${i.winner?`<span>${t.sell}: <b>${esc(i.winner)}</b>${i.winner_country?` (${esc(i.winner_country)})`:''}${i.amount_usd?` · ${money(i.amount_usd)}`:''}</span>`:''}${contact(i.contact)}</div>`:''}
+ ${(isRes(i)||isSpot(i))&&(i.buyer||i.winner)?`<div class="deal">${i.buyer?`<span>${t.buy}: <b>${esc(i.buyer)}</b></span>`:''}${i.winner?`<span>${t.sell}: <b>${esc(i.winner)}</b>${i.winner_country?` (${esc(i.winner_country)})`:''}${i.amount_usd?` · ${money(i.amount_usd)}`:''}</span>`:''}</div>`:''}
+ ${who(i)}
  ${(i.source==='press'||i.source==='rss')&&i.description?`<div class="note">${esc(i.description)}</div>`:''}
+ ${i.parties||open(i)?`<details class="mail" data-k="${esc(i.url)}"><summary>${t.mail}</summary></details>`:''}
  <div class="tags">${i.focus?'<span class="tag gts">★ GTS</span>':''}${trs(i).map(n=>`<span class="tag tr">EuroGrain · ${esc(n)}</span>`).join('')}${i.categories.map(c=>`<span class="tag ${c!=='epc'?'c':''}">${esc(CAT[c]||c)}</span>`).join('')}<span class="tag">${esc(REG[i.region]||'')}</span></div></div></article>`).join('')+(rows.length>300?`<p class="empty">${t.more(rows.length)}</p>`:'');
 }
 setLang(lang);
