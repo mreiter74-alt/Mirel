@@ -57,7 +57,28 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2
 
 /* ---------- Hero ---------- */
 .hero{position:relative;background:#0b2a4a}
-.hero img{display:block;width:100%;height:auto;aspect-ratio:1906/1158;max-width:100%;object-fit:cover}
+.hero .photo{display:block;width:100%;height:auto;aspect-ratio:1906/1158;max-width:100%;object-fit:cover}
+/* Tiger and bear take a few steps towards each other on the bridge */
+.hero-art{position:relative;display:block}
+.walker{position:absolute;height:auto;max-width:none;pointer-events:none;transform-origin:50% 100%;will-change:transform}
+.walker.tiger{left:27.912%;top:68.998%;width:7.922%;animation:walk-r 11s ease-in-out infinite}
+.walker.bear{left:63.274%;top:68.480%;width:8.395%;animation:walk-l 11s ease-in-out .35s infinite}
+@keyframes walk-r{0%,90%,100%{transform:none}
+ 5%{transform:translate(1.4%,-3%) rotate(1.2deg)}10%{transform:translate(2.8%,0)}
+ 15%{transform:translate(4.2%,-3%) rotate(1.2deg)}20%{transform:translate(5.6%,0)}
+ 25%{transform:translate(7%,-3%) rotate(1.2deg)}30%,55%{transform:translate(8.4%,0)}
+ 60%{transform:translate(7%,-3%) rotate(-1.2deg)}65%{transform:translate(5.6%,0)}
+ 70%{transform:translate(4.2%,-3%) rotate(-1.2deg)}75%{transform:translate(2.8%,0)}
+ 80%{transform:translate(1.4%,-3%) rotate(-1.2deg)}85%{transform:none}}
+@keyframes walk-l{0%,90%,100%{transform:none}
+ 5%{transform:translate(-1.4%,-3%) rotate(-1.2deg)}10%{transform:translate(-2.8%,0)}
+ 15%{transform:translate(-4.2%,-3%) rotate(-1.2deg)}20%{transform:translate(-5.6%,0)}
+ 25%{transform:translate(-7%,-3%) rotate(-1.2deg)}30%,55%{transform:translate(-8.4%,0)}
+ 60%{transform:translate(-7%,-3%) rotate(1.2deg)}65%{transform:translate(-5.6%,0)}
+ 70%{transform:translate(-4.2%,-3%) rotate(1.2deg)}75%{transform:translate(-2.8%,0)}
+ 80%{transform:translate(-1.4%,-3%) rotate(1.2deg)}85%{transform:none}}
+@media (prefers-reduced-motion: reduce){.walker{animation:none}}
+
 .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .nav{position:absolute;inset:0 0 auto;display:flex;justify-content:center;gap:clamp(18px,3vw,40px);
   padding-top:calc(clamp(14px,3vw,34px) + env(safe-area-inset-top,0px));padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
@@ -71,7 +92,7 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2
 @media (max-width:560px){.nav{justify-content:flex-start}}
 @media (max-width:720px){
   .hero{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--band);padding:calc(10px + env(safe-area-inset-top,0px)) var(--gutter-r) 10px var(--gutter-l)}
-  .hero img{order:3;flex:0 0 auto;width:calc(100% + var(--gutter-l) + var(--gutter-r));max-width:none;margin:2px calc(-1 * var(--gutter-r)) -10px calc(-1 * var(--gutter-l))}
+  .hero-art{order:3;flex:0 0 auto;width:calc(100% + var(--gutter-l) + var(--gutter-r));max-width:none;margin:2px calc(-1 * var(--gutter-r)) -10px calc(-1 * var(--gutter-l))}
   .nav,.lang{position:static;padding:0;inset:auto}
   .nav{flex:1 1 auto;flex-wrap:wrap;justify-content:flex-start;gap:4px 18px}
   .lang{margin-left:auto}
@@ -169,7 +190,11 @@ footer{background:var(--band);color:var(--band-ink)}
 
 <header class="hero">
   <h1>Mirel Pro Solutions Ltd — your guide to Central Asia</h1>
-  <img src="/assets/hero.jpg" alt="Registan Square in Samarkand at dusk, with the Mirel Pro Solutions logo and the line “Your guide to Central Asia”" width="1906" height="1158">
+  <div class="hero-art">
+    <img class="photo" src="/assets/hero-clean.jpg" alt="Registan Square in Samarkand at dusk, with the Mirel Pro Solutions logo and the line “Your guide to Central Asia”" width="1906" height="1158">
+    <img class="walker tiger" src="/assets/tiger.png" alt="" width="151" height="75">
+    <img class="walker bear" src="/assets/bear.png" alt="" width="160" height="81">
+  </div>
   <nav class="nav" aria-label="Main">
     <a href="#about">About Us</a>
     <a href="#certification">Certification</a>
@@ -298,4 +323,5 @@ footer{background:var(--band);color:var(--band-ink)}
   </div>
 </footer>
 
+<script src="/assets/newyear.js" defer></script>
 </body></html>
