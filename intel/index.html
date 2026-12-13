@@ -50,6 +50,7 @@ main{padding:0 max(16px,4vw) 40px}
 .dl{color:var(--red)}
 .empty{padding:40px 0;color:var(--mut)}
 .note{font-size:15px;margin-top:6px}
+.tag.gts{background:#16224a;color:#f2c86b;font-weight:700}
 .tag.tr{background:var(--bg);box-shadow:inset 0 0 0 2px var(--red);color:var(--ink);font-weight:600}
 .trs{margin:16px 0 0;padding:12px 14px;background:var(--chip);font-size:15px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -86,17 +87,17 @@ try{L0.innerHTML='<p class="empty">Загрузка…</p>';
 }catch(e){return fail('Не удалось открыть данные. Проверьте ссылку или интернет.')}
 const T={
  ru:{loc:'ru-RU',regs:'Ближний Восток, Африка, Центральная Азия',sub:'Тендеры и проекты',upd:'Обновлено',q:'Поиск: страна, товар, компания',qa:'Поиск',gt:'Тип',gr:'Регион',gc:'Категория',
-  REG:{all:'Все регионы',middle_east:'Ближний Восток',africa:'Африка',central_asia:'Центральная Азия'},
+  REG:{all:'Все регионы',gts:'★ Страны Intertek GTS',middle_east:'Ближний Восток',africa:'Африка',central_asia:'Центральная Азия'},
   CAT:{all:'Все категории',grain:'Зерно',vegoil:'Масло',fertilizer:'Удобрения',epc:'EPC / промышленность'},
-  SRC:{worldbank:'Всемирный банк',worldbank_awards:'Всемирный банк',afdb:'AfDB',press:'Пресса'},
+  SRC:{worldbank:'Всемирный банк',worldbank_awards:'Всемирный банк',afdb:'AfDB',press:'Пресса',rss:'Лента прессы'},
   TYP:{all:'Всё',open:'Тендеры',res:'Итоги',spot:'Спот и фрахт',tr:'Трейдеры EuroGrain'},
   st:['Всего находок','Новых за 7 дней','Приём заявок идёт','Итоги и спот'],
   site:'сайт',cont:'Контакты продавца',src:'источник',mln:'млн',ths:'тыс.',dl:'срок',nw:'Новое',buy:'Покупатель',sell:'Продавец',
   empty:'Ничего не найдено. Попробуйте снять фильтры.',trs:(n,l)=>`Трейдеры из каталога EuroGrain 2026: ${n}. В сделках упоминаются: ${l||'пока никто'}. Остальные пока не встречались в открытых источниках по региону.`,more:n=>`Показаны 300 из ${n}. Уточните поиск.`,NT:{}},
  en:{loc:'en-GB',regs:'Middle East, Africa, Central Asia',sub:'Tenders and projects',upd:'Updated',q:'Search: country, commodity, company',qa:'Search',gt:'Type',gr:'Region',gc:'Category',
-  REG:{all:'All regions',middle_east:'Middle East',africa:'Africa',central_asia:'Central Asia'},
+  REG:{all:'All regions',gts:'★ Intertek GTS countries',middle_east:'Middle East',africa:'Africa',central_asia:'Central Asia'},
   CAT:{all:'All categories',grain:'Grain',vegoil:'Vegetable oil',fertilizer:'Fertilizer',epc:'EPC / industry'},
-  SRC:{worldbank:'World Bank',worldbank_awards:'World Bank',afdb:'AfDB',press:'Press'},
+  SRC:{worldbank:'World Bank',worldbank_awards:'World Bank',afdb:'AfDB',press:'Press',rss:'Press feed'},
   TYP:{all:'All',open:'Tenders',res:'Results',spot:'Spot & freight',tr:'EuroGrain traders'},
   st:['Total found','New in 7 days','Open for bids','Results & spot'],
   site:'website',cont:'Seller contacts',src:'source',mln:'M',ths:'K',dl:'due',nw:'New',buy:'Buyer',sell:'Seller',
@@ -145,7 +146,7 @@ function setLang(l){lang=l;t=T[l];REG=t.REG;CAT=t.CAT;SRC=t.SRC;TYP=t.TYP;try{lo
 document.getElementById('lang').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.l!==lang)setLang(b.dataset.l)};q.oninput=()=>{st.q=q.value;save();render()};
 function render(){
  const s=st.q.trim().toLowerCase();
- const rows=it.filter(i=>(st.t==='all'||(st.t==='tr'?trs(i).length>0:kind(i)===st.t))&&(st.r==='all'||i.region===st.r)&&(st.c==='all'||i.categories.includes(st.c))&&(!s||`${i.title} ${i.country} ${i.notice_type} ${i.winner||''} ${i.buyer||''} ${i.description||''} ${trs(i).join(' ')}`.toLowerCase().includes(s)));
+ const rows=it.filter(i=>(st.t==='all'||(st.t==='tr'?trs(i).length>0:kind(i)===st.t))&&(st.r==='all'||(st.r==='gts'?!!i.focus:i.region===st.r))&&(st.c==='all'||i.categories.includes(st.c))&&(!s||`${i.title} ${i.country} ${i.notice_type} ${i.winner||''} ${i.buyer||''} ${i.description||''} ${trs(i).join(' ')}`.toLowerCase().includes(s)));
  const L=document.getElementById('list');
  let pre='';if(st.t==='tr'){const c={};it.forEach(i=>trs(i).forEach(n=>c[n]=(c[n]||0)+1));pre=`<p class="trs">${esc(t.trs(D.traders_total||0,Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([n,k])=>`${n} (${k})`).join(', ')))}</p>`}
  if(!rows.length){L.innerHTML=pre+`<p class="empty">${t.empty}</p>`;return}
@@ -153,8 +154,8 @@ function render(){
  <div><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>
  <div class="meta">${fresh(i)?`<span class="new">${t.nw} · </span>`:''}${esc([i.country,SRC[i.source]||i.source,nt(i.notice_type)].filter(Boolean).join(' · '))}</div>
  ${(isRes(i)||isSpot(i))&&(i.buyer||i.winner)?`<div class="deal">${i.buyer?`<span>${t.buy}: <b>${esc(i.buyer)}</b></span>`:''}${i.winner?`<span>${t.sell}: <b>${esc(i.winner)}</b>${i.winner_country?` (${esc(i.winner_country)})`:''}${i.amount_usd?` · ${money(i.amount_usd)}`:''}</span>`:''}${contact(i.contact)}</div>`:''}
- ${i.source==='press'&&i.description?`<div class="note">${esc(i.description)}</div>`:''}
- <div class="tags">${trs(i).map(n=>`<span class="tag tr">EuroGrain · ${esc(n)}</span>`).join('')}${i.categories.map(c=>`<span class="tag ${c!=='epc'?'c':''}">${esc(CAT[c]||c)}</span>`).join('')}<span class="tag">${esc(REG[i.region]||'')}</span></div></div></article>`).join('')+(rows.length>300?`<p class="empty">${t.more(rows.length)}</p>`:'');
+ ${(i.source==='press'||i.source==='rss')&&i.description?`<div class="note">${esc(i.description)}</div>`:''}
+ <div class="tags">${i.focus?'<span class="tag gts">★ GTS</span>':''}${trs(i).map(n=>`<span class="tag tr">EuroGrain · ${esc(n)}</span>`).join('')}${i.categories.map(c=>`<span class="tag ${c!=='epc'?'c':''}">${esc(CAT[c]||c)}</span>`).join('')}<span class="tag">${esc(REG[i.region]||'')}</span></div></div></article>`).join('')+(rows.length>300?`<p class="empty">${t.more(rows.length)}</p>`:'');
 }
 setLang(lang);
 })();
