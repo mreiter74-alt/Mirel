@@ -146,19 +146,19 @@ const SV={en:{grain:'pre-shipment inspection, sampling and laboratory analysis, 
  ru:{grain:'инспекцию перед отгрузкой, отбор проб и лабораторный анализ, драфт-сюрвей и проверку чистоты трюмов',vegoil:'инспекцию перед отгрузкой, отбор проб и лабораторный анализ, проверку танков и трюмов, контроль количества',fertilizer:'инспекцию перед отгрузкой, отбор проб и лабораторный анализ, контроль веса и драфт-сюрвей',epc:'инспекцию у поставщиков, экспедирование и контроль качества оборудования и материалов',goods:'инспекцию перед отгрузкой и сертификат соответствия (PVoC / CoC), который требует страна назначения'}};
 function letter(i,L,sign,p){p=p===undefined?target(i):p;const nm=p&&p.role!=='buyer'?p.name:(p?p.name:''),lk=p&&p.role==='likely',cat=i.categories.includes('goods')?'goods':(i.categories[0]||'grain'),sv=SV[L][cat]||SV[L].grain,ctry=i.country||'',res=(isRes(i)||isSpot(i))&&!!nm&&p.role==='seller',done=(isRes(i)||isSpot(i))&&!res,by=!!p&&p.role==='buyer',
  dl=i.deadline&&open(i)?i.deadline:'',buyer=i.buyer||'';
- if(L==='en'){const gts=i.focus?` and, where required, the import conformity certificate for ${ctry} (Intertek Government & Trade Services programme)`:'';
+ if(L==='en'){const gts=i.focus&&cat!=='goods'?` and, where required, the import conformity certificate for ${ctry} (Intertek Government & Trade Services programme)`:'';
   const subj=by?`Independent inspection of your ${buyer?'':'grain '}purchases`:res?`Inspection for your shipment to ${ctry||'destination'}`:`Inspection services for the ${buyer||ctry} tender`;
   const open1=res?`I saw that ${nm} is named in "${i.title}". Congratulations.`:done?`I am writing about "${i.title}".`:`I am writing about "${i.title}"${dl?`, with offers due on ${dl}`:''}.`;
   const offer=by?`On your behalf we can provide ${sv} at the loading port, as well as quality and quantity checks on arrival.`:res?`For this cargo we can provide ${sv}${gts}, with inspectors at the loading port at short notice.`:done?`If your company is among the suppliers of this purchase, we can provide ${sv}${gts}, with inspectors at the loading port at short notice.`:`If you take part, we can provide ${sv}${gts} for the cargoes you ship to ${ctry||'the buyer'}.`;
   return {s:subj,b:`${nm?`Dear ${nm} team,`:'Dear Sir or Madam,'}\n\n${open1}\n\n${offer}\n\nWould you be available for a short call this week to discuss the cargo, the load port and timing?\n\nSource: ${i.url}\n\nBest regards,\n${sign||'[Name, company, phone]'}`}}
- const gts=i.focus?`, а при необходимости — сертификат соответствия для ввоза в ${ctry} по программе Intertek Government & Trade Services`:'';
+ const gts=i.focus&&cat!=='goods'?`, а при необходимости — сертификат соответствия для ввоза в ${ctry} по программе Intertek Government & Trade Services`:'';
  const subj=by?`Независимая инспекция закупаемых партий`:res?`Инспекция груза: поставка ${ctry?'в '+ctry:''}`.trim():`Инспекционные услуги для тендера ${buyer||ctry}`;
  const open1=res?`Мы увидели, что ${nm} упоминается в сообщении «${i.title}». Поздравляем!`:done?`Пишу по поводу «${i.title}».`:`Пишу по поводу «${i.title}»${dl?`, приём предложений до ${dl}`:''}.`;
  const offer=by?`По вашему поручению мы можем провести ${sv} в порту погрузки, а также контроль качества и количества по прибытии.`:res?`Для этой партии мы можем провести ${sv}${gts}. Инспекторов в порту погрузки организуем в короткий срок.`:done?`Если ваша компания среди поставщиков по этой закупке, мы можем провести ${sv}${gts}. Инспекторов в порту погрузки организуем в короткий срок.`:`Если вы участвуете, мы можем провести ${sv}${gts} для партий, которые вы будете отгружать в ${ctry||'адрес покупателя'}.`;
  return {s:subj,b:`${nm?`Уважаемые коллеги из ${nm},`:'Добрый день,'}\n\n${open1}\n\n${offer}\n\nУдобно ли вам созвониться на этой неделе и обсудить груз, порт погрузки и сроки?\n\nИсточник: ${i.url}\n\nС уважением,\n${sign||'[Имя, компания, телефон]'}`}}
 let mlang=lang;
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.mail')||!d.open||d.querySelector('.mbox'))return;
- const i=it.find(x=>x.url===d.dataset.k);if(!i)return;let sign='';try{sign=localStorage.getItem('ti-sign')||''}catch(_){}
+ const i=it[+d.dataset.k];if(!i)return;let sign='';try{sign=localStorage.getItem('ti-sign')||''}catch(_){}
  const box=document.createElement('div');box.className='mbox';
  box.innerHTML=`<div class="bar"><span>${t.ml}:</span><button type="button" data-ml="en">EN</button><button type="button" data-ml="ru">RU</button></div>
  <label>${t.to}<select class="to">${(i.parties||[]).map((p,n)=>`<option value="${n}">${esc(p.name)} (${t.role[p.role]})</option>`).join('')}<option value="-1">—</option></select></label>
@@ -221,7 +221,7 @@ function render(){
  ${who(i)}
  ${(i.source==='press'||i.source==='rss')&&i.description?`<div class="note">${esc(i.description)}</div>`:''}
  ${i.also&&i.also.length?`<div class="meta also">${t.also}: ${i.also.filter(a=>safeUrl(a.url)).map(a=>`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(SRC[a.name]||a.name)}</a>`).join(' · ')}</div>`:''}
- ${i.parties||open(i)?`<details class="mail" data-k="${esc(i.url)}"><summary>${t.mail}</summary></details>`:''}
+ ${i.parties||open(i)?`<details class="mail" data-k="${it.indexOf(i)}"><summary>${t.mail}</summary></details>`:''}
  <div class="tags">${i.focus?'<span class="tag gts">★ GTS</span>':''}${i.import_from?`<span class="tag imp">${t.imp} ${esc(i.import_from)}</span>`:''}${trs(i).map(n=>`<span class="tag tr">EuroGrain · ${esc(n)}</span>`).join('')}${i.categories.map(c=>`<span class="tag ${c!=='epc'?'c':''}">${esc(CAT[c]||c)}</span>`).join('')}<span class="tag">${esc(REG[i.region]||'')}</span></div></div></article>`).join('')+(rows.length>300?`<p class="empty">${t.more(rows.length)}</p>`:'');
 }
 setLang(lang);
