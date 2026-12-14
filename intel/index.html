@@ -63,6 +63,7 @@ details.mail summary::-webkit-details-marker{display:none}
 .mbox .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .mbox button,.mbox a.btn{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:0;background:var(--chip);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .mbox button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tag.imp{background:#e4002b;color:#fff;font-weight:700}
 .tag.gts{background:#16224a;color:#f2c86b;font-weight:700}
 .tag.tr{background:var(--bg);box-shadow:inset 0 0 0 2px var(--red);color:var(--ink);font-weight:600}
 .trs{margin:16px 0 0;padding:12px 14px;background:var(--chip);font-size:15px}
@@ -101,19 +102,19 @@ try{L0.innerHTML='<p class="empty">Загрузка…</p>';
 const T={
  ru:{loc:'ru-RU',regs:'Ближний Восток, Африка, Центральная Азия',sub:'Тендеры и проекты',upd:'Обновлено',q:'Поиск: страна, товар, компания',qa:'Поиск',gt:'Тип',gr:'Регион',gc:'Категория',
   REG:{all:'Все регионы',gts:'★ Страны Intertek GTS',middle_east:'Ближний Восток',africa:'Африка',central_asia:'Центральная Азия'},
-  CAT:{all:'Все категории',grain:'Зерно',vegoil:'Масло',fertilizer:'Удобрения',epc:'EPC / промышленность'},
+  CAT:{all:'Все категории',grain:'Зерно',vegoil:'Масло',fertilizer:'Удобрения',epc:'EPC / промышленность',goods:'Поставки товаров'},
   SRC:{worldbank:'Всемирный банк',worldbank_awards:'Всемирный банк',afdb:'AfDB',press:'Пресса',rss:'Лента прессы'},
   TYP:{all:'Всё',open:'Тендеры',res:'Итоги',spot:'Спот и фрахт',tr:'Трейдеры EuroGrain'},
   st:['Всего находок','Новых за 7 дней','Приём заявок идёт','Итоги и спот'],
-  site:'сайт',cont:'Контакты продавца',who:'Кому писать',role:{seller:'продавец',trader:'трейдер',buyer:'покупатель',likely:'возможный продавец'},to:'Кому',also:'Ещё источники',em:'Email получателя',emp:'вставьте адрес, приложение его запомнит',mine:'сохранён вами',likelyNote:'Продавец в источнике не назван. Возможные продавцы — те, кто продавал в эту страну, и крупные трейдеры из каталога EuroGrain.',find:'найти контакты',mail:'✉ Готовое письмо',cp:'Копировать',cpd:'Скопировано',om:'Открыть в почте',sg:'Ваша подпись',sgp:'Имя, компания, телефон',ml:'Язык письма',bidders:'участникам тендера (трейдерам)',src:'источник',mln:'млн',ths:'тыс.',dl:'срок',nw:'Новое',buy:'Покупатель',sell:'Продавец',
+  site:'сайт',cont:'Контакты продавца',who:'Кому писать',role:{seller:'продавец',trader:'трейдер',buyer:'покупатель',likely:'возможный продавец'},to:'Кому',imp:'Импорт из',hot:(n,m)=>`Горячие итоги в странах GTS за 30 дней (зерно, масло, удобрения, поставки товаров): ${n}, из них ввоз иностранным поставщиком: ${m}. Они показаны первыми.`,also:'Ещё источники',em:'Email получателя',emp:'вставьте адрес, приложение его запомнит',mine:'сохранён вами',likelyNote:'Продавец в источнике не назван. Возможные продавцы — те, кто продавал в эту страну, и крупные трейдеры из каталога EuroGrain.',find:'найти контакты',mail:'✉ Готовое письмо',cp:'Копировать',cpd:'Скопировано',om:'Открыть в почте',sg:'Ваша подпись',sgp:'Имя, компания, телефон',ml:'Язык письма',bidders:'участникам тендера (трейдерам)',src:'источник',mln:'млн',ths:'тыс.',dl:'срок',nw:'Новое',buy:'Покупатель',sell:'Продавец',
   empty:'Ничего не найдено. Попробуйте снять фильтры.',trs:(n,l)=>`Трейдеры из каталога EuroGrain 2026: ${n}. В сделках упоминаются: ${l||'пока никто'}. Остальные пока не встречались в открытых источниках по региону.`,more:n=>`Показаны 300 из ${n}. Уточните поиск.`,NT:{}},
  en:{loc:'en-GB',regs:'Middle East, Africa, Central Asia',sub:'Tenders and projects',upd:'Updated',q:'Search: country, commodity, company',qa:'Search',gt:'Type',gr:'Region',gc:'Category',
   REG:{all:'All regions',gts:'★ Intertek GTS countries',middle_east:'Middle East',africa:'Africa',central_asia:'Central Asia'},
-  CAT:{all:'All categories',grain:'Grain',vegoil:'Vegetable oil',fertilizer:'Fertilizer',epc:'EPC / industry'},
+  CAT:{all:'All categories',grain:'Grain',vegoil:'Vegetable oil',fertilizer:'Fertilizer',epc:'EPC / industry',goods:'Goods supply'},
   SRC:{worldbank:'World Bank',worldbank_awards:'World Bank',afdb:'AfDB',press:'Press',rss:'Press feed'},
   TYP:{all:'All',open:'Tenders',res:'Results',spot:'Spot & freight',tr:'EuroGrain traders'},
   st:['Total found','New in 7 days','Open for bids','Results & spot'],
-  site:'website',cont:'Seller contacts',who:'Who to contact',role:{seller:'seller',trader:'trader',buyer:'buyer',likely:'possible seller'},to:'To',also:'Also reported by',em:'Recipient email',emp:'paste the address, the app will remember it',mine:'saved by you',likelyNote:'The source names no seller. Possible sellers: companies that sold to this country before, and large EuroGrain catalog traders.',find:'find contacts',mail:'✉ Ready-made email',cp:'Copy',cpd:'Copied',om:'Open in mail app',sg:'Your signature',sgp:'Name, company, phone',ml:'Email language',bidders:'tender bidders (traders)',src:'source',mln:'M',ths:'K',dl:'due',nw:'New',buy:'Buyer',sell:'Seller',
+  site:'website',cont:'Seller contacts',who:'Who to contact',role:{seller:'seller',trader:'trader',buyer:'buyer',likely:'possible seller'},to:'To',imp:'Import from',hot:(n,m)=>`Hot results in GTS countries, last 30 days (grain, vegetable oil, fertilizer, goods supply): ${n}, of which imported by a foreign supplier: ${m}. Shown first.`,also:'Also reported by',em:'Recipient email',emp:'paste the address, the app will remember it',mine:'saved by you',likelyNote:'The source names no seller. Possible sellers: companies that sold to this country before, and large EuroGrain catalog traders.',find:'find contacts',mail:'✉ Ready-made email',cp:'Copy',cpd:'Copied',om:'Open in mail app',sg:'Your signature',sgp:'Name, company, phone',ml:'Email language',bidders:'tender bidders (traders)',src:'source',mln:'M',ths:'K',dl:'due',nw:'New',buy:'Buyer',sell:'Seller',
   empty:'Nothing found. Try clearing the filters.',trs:(n,l)=>`Traders from the EuroGrain 2026 catalogue: ${n}. Named in deals: ${l||'none yet'}. The others have not yet appeared in open sources for the region.`,more:n=>`Showing 300 of ${n}. Refine your search.`,
   NT:{'Итог тендера':'Tender result','Итог: контракт заключён':'Result: contract awarded','Тендер':'Tender','Спот':'Spot','Фрахт':'Freight'}}
 };
@@ -122,6 +123,8 @@ let t=T[lang],REG=t.REG,CAT=t.CAT,SRC=t.SRC,TYP=t.TYP;
 const nt=s=>{s=s||'';if(t.NT[s])return t.NT[s];for(const k of ['Спот','Фрахт'])if(s.startsWith(k)&&t.NT[k])return t.NT[k]+s.slice(k.length);return s};
 const isSpot=i=>/^(Спот|Фрахт)/.test(i.notice_type||'');
 const isRes=i=>!isSpot(i)&&(!!i.winner||/^Итог/.test(i.notice_type||''));
+// hot for GTS: a result in a GTS country in the last 30 days for commodities or imported goods
+const hotRes=i=>!!i.focus&&(i.published||'')>=iso(new Date(Date.now()-30*864e5))&&i.categories.some(c=>c!=='epc');
 const kind=i=>isSpot(i)?'spot':isRes(i)?'res':'open';
 const trs=i=>i.traders||[];
 const MK='ti-mails';const mails=()=>{try{return JSON.parse(localStorage.getItem(MK)||'{}')}catch(_){return {}}};const mkey=n=>String(n||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -139,9 +142,9 @@ const who=i=>{const ps=i.parties||[];if(!ps.length&&!open(i))return '';
  const bid=!ps.some(p=>p.role!=='buyer')&&open(i)?`<span>${t.bidders}</span>`:'';
  const ln=ps.some(p=>p.role==='likely')?`<small>${t.likelyNote}</small>`:'';
  return `<div class="who"><small>${t.who}:</small>${rows}${bid}${ln}</div>`};
-const SV={en:{grain:'pre-shipment inspection, sampling and laboratory analysis, draft survey and hold cleanliness inspection',vegoil:'pre-shipment inspection, sampling and laboratory analysis, tank and hold inspection and quantity survey',fertilizer:'pre-shipment inspection, sampling and laboratory analysis, weight and draft survey',epc:'vendor inspection, expediting and QA/QC of equipment and materials'},
- ru:{grain:'инспекцию перед отгрузкой, отбор проб и лабораторный анализ, драфт-сюрвей и проверку чистоты трюмов',vegoil:'инспекцию перед отгрузкой, отбор проб и лабораторный анализ, проверку танков и трюмов, контроль количества',fertilizer:'инспекцию перед отгрузкой, отбор проб и лабораторный анализ, контроль веса и драфт-сюрвей',epc:'инспекцию у поставщиков, экспедирование и контроль качества оборудования и материалов'}};
-function letter(i,L,sign,p){p=p===undefined?target(i):p;const nm=p&&p.role!=='buyer'?p.name:(p?p.name:''),lk=p&&p.role==='likely',cat=i.categories[0]||'grain',sv=SV[L][cat]||SV[L].grain,ctry=i.country||'',res=(isRes(i)||isSpot(i))&&!!nm&&p.role==='seller',done=(isRes(i)||isSpot(i))&&!res,by=!!p&&p.role==='buyer',
+const SV={en:{grain:'pre-shipment inspection, sampling and laboratory analysis, draft survey and hold cleanliness inspection',vegoil:'pre-shipment inspection, sampling and laboratory analysis, tank and hold inspection and quantity survey',fertilizer:'pre-shipment inspection, sampling and laboratory analysis, weight and draft survey',epc:'vendor inspection, expediting and QA/QC of equipment and materials',goods:'pre-shipment inspection and the import certificate of conformity (PVoC / CoC) required by the destination country'},
+ ru:{grain:'инспекцию перед отгрузкой, отбор проб и лабораторный анализ, драфт-сюрвей и проверку чистоты трюмов',vegoil:'инспекцию перед отгрузкой, отбор проб и лабораторный анализ, проверку танков и трюмов, контроль количества',fertilizer:'инспекцию перед отгрузкой, отбор проб и лабораторный анализ, контроль веса и драфт-сюрвей',epc:'инспекцию у поставщиков, экспедирование и контроль качества оборудования и материалов',goods:'инспекцию перед отгрузкой и сертификат соответствия (PVoC / CoC), который требует страна назначения'}};
+function letter(i,L,sign,p){p=p===undefined?target(i):p;const nm=p&&p.role!=='buyer'?p.name:(p?p.name:''),lk=p&&p.role==='likely',cat=i.categories.includes('goods')?'goods':(i.categories[0]||'grain'),sv=SV[L][cat]||SV[L].grain,ctry=i.country||'',res=(isRes(i)||isSpot(i))&&!!nm&&p.role==='seller',done=(isRes(i)||isSpot(i))&&!res,by=!!p&&p.role==='buyer',
  dl=i.deadline&&open(i)?i.deadline:'',buyer=i.buyer||'';
  if(L==='en'){const gts=i.focus?` and, where required, the import conformity certificate for ${ctry} (Intertek Government & Trade Services programme)`:'';
   const subj=by?`Independent inspection of your ${buyer?'':'grain '}purchases`:res?`Inspection for your shipment to ${ctry||'destination'}`:`Inspection services for the ${buyer||ctry} tender`;
@@ -206,8 +209,10 @@ document.getElementById('lang').onclick=e=>{const b=e.target.closest('button');i
 function render(){
  const s=st.q.trim().toLowerCase();
  const rows=it.filter(i=>(st.t==='all'||(st.t==='tr'?trs(i).length>0:kind(i)===st.t))&&(st.r==='all'||(st.r==='gts'?!!i.focus:i.region===st.r))&&(st.c==='all'||i.categories.includes(st.c))&&(!s||`${i.title} ${i.country} ${i.notice_type} ${i.winner||''} ${i.buyer||''} ${i.description||''} ${trs(i).join(' ')}`.toLowerCase().includes(s)));
+ if(st.t==='res'){const hot=i=>hotRes(i)?2+(i.import_from?1:0):0;rows.sort((a,b)=>hot(b)-hot(a)||((b.published||'')>(a.published||'')?1:-1))}
  const L=document.getElementById('list');
- let pre='';if(st.t==='tr'){const c={};it.forEach(i=>trs(i).forEach(n=>c[n]=(c[n]||0)+1));pre=`<p class="trs">${esc(t.trs(D.traders_total||0,Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([n,k])=>`${n} (${k})`).join(', ')))}</p>`}
+ let pre='';if(st.t==='res'){const r30=rows.filter(hotRes);pre=`<p class="trs">${esc(t.hot(r30.length,r30.filter(i=>i.import_from).length))}</p>`}
+ if(st.t==='tr'){const c={};it.forEach(i=>trs(i).forEach(n=>c[n]=(c[n]||0)+1));pre=`<p class="trs">${esc(t.trs(D.traders_total||0,Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([n,k])=>`${n} (${k})`).join(', ')))}</p>`}
  if(!rows.length){L.innerHTML=pre+`<p class="empty">${t.empty}</p>`;return}
  L.innerHTML=pre+rows.slice(0,300).map(i=>`<article class="it"><div class="dt">${esc(i.published||(i.first_seen||'').slice(0,10))}${i.deadline?`<small class="${open(i)?'dl':''}">${t.dl} ${esc(i.deadline)}</small>`:''}</div>
  <div><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>
@@ -217,7 +222,7 @@ function render(){
  ${(i.source==='press'||i.source==='rss')&&i.description?`<div class="note">${esc(i.description)}</div>`:''}
  ${i.also&&i.also.length?`<div class="meta also">${t.also}: ${i.also.filter(a=>safeUrl(a.url)).map(a=>`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(SRC[a.name]||a.name)}</a>`).join(' · ')}</div>`:''}
  ${i.parties||open(i)?`<details class="mail" data-k="${esc(i.url)}"><summary>${t.mail}</summary></details>`:''}
- <div class="tags">${i.focus?'<span class="tag gts">★ GTS</span>':''}${trs(i).map(n=>`<span class="tag tr">EuroGrain · ${esc(n)}</span>`).join('')}${i.categories.map(c=>`<span class="tag ${c!=='epc'?'c':''}">${esc(CAT[c]||c)}</span>`).join('')}<span class="tag">${esc(REG[i.region]||'')}</span></div></div></article>`).join('')+(rows.length>300?`<p class="empty">${t.more(rows.length)}</p>`:'');
+ <div class="tags">${i.focus?'<span class="tag gts">★ GTS</span>':''}${i.import_from?`<span class="tag imp">${t.imp} ${esc(i.import_from)}</span>`:''}${trs(i).map(n=>`<span class="tag tr">EuroGrain · ${esc(n)}</span>`).join('')}${i.categories.map(c=>`<span class="tag ${c!=='epc'?'c':''}">${esc(CAT[c]||c)}</span>`).join('')}<span class="tag">${esc(REG[i.region]||'')}</span></div></div></article>`).join('')+(rows.length>300?`<p class="empty">${t.more(rows.length)}</p>`:'');
 }
 setLang(lang);
 })();
