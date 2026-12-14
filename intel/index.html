@@ -199,7 +199,7 @@ const local=i=>(['worldbank_awards','ted','undp_awards'].includes(i.source)&&!!i
 const sellerC=i=>{const c=i.contact;if(c){const w=safeUrl(c.website),src=safeUrl(c.source);const b=[w?`<a href="${esc(w)}" target="_blank" rel="noopener">${t.site}</a>`:'',c.email?`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:'',c.phone?`<a href="tel:${esc(c.phone.replace(/[^+\d]/g,''))}">${esc(c.phone)}</a>`:'',c.address?esc(c.address):''].filter(Boolean);if(b.length)return ` (${b.join(' · ')}${src?` · <a href="${esc(src)}" target="_blank" rel="noopener">${t.src}</a>`:''})`}
  if(!i.zone)return '';const q=encodeURIComponent(`${i.winner} official website contact`);return ` (<a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">${t.find}</a>)`};
 try{Object.assign(st,JSON.parse(localStorage.getItem('ti-filter')||'{}'))}catch(e){}
-const it=D.items;
+const q90=ago(90),it=D.items.filter(i=>(i.published||(i.first_seen||'').slice(0,10))>=q90||(i.deadline&&i.deadline>=td)); // nothing older than 3 months, except tenders still open
 const fresh=i=>(i.first_seen||'').slice(0,10)>=wk;
 const open=i=>i.deadline&&i.deadline>=td;
 function head(){
@@ -228,7 +228,8 @@ function render(){
  const nloc=st.loc?0:it.filter(local).length;
  const rows=it.filter(i=>(st.loc||!local(i))&&(st.t==='all'||(st.t==='tr'?trs(i).length>0:st.t==='zn'?!!i.zone&&!i.consult&&!!i.focus:kind(i)===st.t))&&(st.r==='all'||(st.r==='gts'?!!i.focus:i.region===st.r))&&(st.c==='all'||i.categories.includes(st.c))&&(!s||`${i.title} ${i.country} ${i.notice_type} ${i.winner||''} ${i.buyer||''} ${i.description||''} ${trs(i).join(' ')}`.toLowerCase().includes(s)));
  if(st.t==='res'||st.t==='zn'){const hot=i=>hotRes(i)?2+(i.zone?1:0):0;rows.sort((a,b)=>hot(b)-hot(a)||((b.published||'')>(a.published||'')?1:-1))}
- rows.sort((a,b)=>(b.zone?1:0)-(a.zone?1:0)); // suppliers from my area always on top (stable sort keeps the rest of the order)
+ {const de=i=>['Germany','Austria','Switzerland','DACH','GMBH'].includes(i.zone)?1:0,d=i=>i.published||(i.first_seen||'').slice(0,10);
+ rows.sort((a,b)=>(b.zone?1:0)-(a.zone?1:0)||(a.zone&&b.zone?(d(b)>d(a)?1:d(b)<d(a)?-1:de(b)-de(a)):0))} // my-area suppliers on top, newest first, German-speaking first on the same day
  const L=document.getElementById('list');
  let pre='';if(st.t==='zn')pre=`<p class="trs">${esc(t.zne(rows.length))}</p>`;if(st.t==='res'){const r30=rows.filter(hotRes);pre=`<p class="trs">${esc(t.hot(r30.length,r30.filter(i=>i.zone).length))}</p>`}
  if(nloc||st.loc){const n=it.filter(local).length;pre+=`<p class="trs">${esc(t.locH(n))} <a href="#" id="locT">${st.loc?t.locX:t.locS}</a></p>`}
