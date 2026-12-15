@@ -115,6 +115,12 @@ p{margin:0}
 .supply-list h3{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
 .supply-list p{font-size:15px;color:var(--muted);line-height:1.55}
 
+/* ---------- Project logistics ---------- */
+.logi .cert-steps li{background:var(--surface);border-top-color:var(--gold)}
+.logi .cert-steps li::before{content:none}
+.logi .destination{background:var(--surface);border-left-color:var(--gold)}
+.logi .destination .to{color:var(--gold)}
+
 /* ---------- Advantages ---------- */
 .adv{background:var(--surface);border-top:1px solid var(--line)}
 .adv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,48px) clamp(32px,5vw,72px);margin-top:clamp(36px,5vw,56px)}
@@ -173,6 +179,7 @@ footer{background:var(--band);color:var(--band-ink)}
   <nav class="nav" aria-label="Главное меню">
     <a href="#about">О нас</a>
     <a href="#certification">Сертификация</a>
+    <a href="#logistics">Логистика</a>
     <a href="#contact">Контакты</a>
   </nav>
   <div class="lang" aria-label="Язык"><a href="/" lang="en" hreflang="en">EN</a><a href="/de/" lang="de" hreflang="de">DE</a><a href="/ru/" lang="ru" aria-current="true">RU</a><a href="/uz/" lang="uz" hreflang="uz">UZ</a></div>
@@ -253,6 +260,28 @@ footer{background:var(--band);color:var(--band-ink)}
         <li><h3>Испытания и одобрение</h3><p>Организуем испытания в аккредитованных лабораториях и сопровождаем процесс в органе по сертификации до получения одобрения.</p></li>
         <li><h3>Готово к таможне</h3><p>Вы получаете действующие сертификаты к моменту таможенного оформления и ввода в эксплуатацию.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section id="logistics" class="logi" aria-labelledby="logi-title">
+    <div class="wrap">
+      <div class="cert-head">
+        <div>
+          <p class="eyebrow">Проектная логистика</p>
+          <h2 id="logi-title">Консалтинг в проектной логистике для Центральной Азии</h2>
+        </div>
+        <p>Узбекистан — одна из двух стран мира, которым для выхода к морю нужно пересечь территорию двух государств: любой тяжеловесный или негабаритный груз проходит минимум две границы, прежде чем попасть на объект. Мы планируем такие перевозки от начала до конца и подбираем для каждого проекта самый надёжный маршрут.</p>
+      </div>
+      <ul class="cert-steps">
+        <li><h3>Разработка маршрута</h3><p>Средний коридор через Каспий, железная дорога из Китая или автодоставка из Европы — сравнение по срокам, стоимости и рискам.</p></li>
+        <li><h3>Тяжеловесные и негабаритные грузы</h3><p>Обследование маршрута и специальные разрешения для грузов выше 4,0 м или шире 2,55 м на дорогах Узбекистана, с сопровождением, где оно требуется.</p></li>
+        <li><h3>Таможня и документы</h3><p>Таможенная стратегия, классификация по ТН ВЭД и транзитные документы для каждой границы на маршруте — в связке с сертификацией.</p></li>
+        <li><h3>Доставка на объект</h3><p>Планирование графика, выбор перевозчиков и координация на месте — от порта или ж/д терминала до монтажа.</p></li>
+      </ul>
+      <div class="destination">
+        <span class="to">Основные маршруты</span>
+        <span class="via">Средний коридор (Чёрное море – Каспий) · Ж/д из Китая · Автодоставка из Европы</span>
+      </div>
     </div>
   </section>
 
