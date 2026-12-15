@@ -136,6 +136,12 @@ p{margin:0}
 .supply-list h3{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
 .supply-list p{font-size:15px;color:var(--muted);line-height:1.55}
 
+/* ---------- Project logistics ---------- */
+.logi .cert-steps li{background:var(--surface);border-top-color:var(--gold)}
+.logi .cert-steps li::before{content:none}
+.logi .destination{background:var(--surface);border-left-color:var(--gold)}
+.logi .destination .to{color:var(--gold)}
+
 /* ---------- Advantages ---------- */
 .adv{background:var(--surface);border-top:1px solid var(--line)}
 .adv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,48px) clamp(32px,5vw,72px);margin-top:clamp(36px,5vw,56px)}
@@ -198,6 +204,7 @@ footer{background:var(--band);color:var(--band-ink)}
   <nav class="nav" aria-label="Main">
     <a href="#about">About Us</a>
     <a href="#certification">Certification</a>
+    <a href="#logistics">Logistics</a>
     <a href="#contact">Contact Us</a>
   </nav>
   <div class="lang" aria-label="Language"><a href="/" lang="en" aria-current="true">EN</a><a href="/de/" lang="de" hreflang="de">DE</a><a href="/ru/" lang="ru" hreflang="ru">RU</a><a href="/uz/" lang="uz" hreflang="uz">UZ</a></div>
@@ -278,6 +285,28 @@ footer{background:var(--band);color:var(--band-ink)}
         <li><h3>Testing &amp; approval</h3><p>We coordinate testing with accredited laboratories and work with the certification body until approval.</p></li>
         <li><h3>Customs-ready</h3><p>You receive valid certificates in time for customs clearance and commissioning.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section id="logistics" class="logi" aria-labelledby="logi-title">
+    <div class="wrap">
+      <div class="cert-head">
+        <div>
+          <p class="eyebrow">Project logistics</p>
+          <h2 id="logi-title">Project logistics consulting for Central Asia</h2>
+        </div>
+        <p>Uzbekistan is one of only two doubly landlocked countries in the world: every heavy or oversized shipment crosses at least two borders before it reaches the site. We plan these moves end to end and recommend the most reliable route for each project.</p>
+      </div>
+      <ul class="cert-steps">
+        <li><h3>Route engineering</h3><p>Middle Corridor across the Caspian, rail from China or road from Europe — compared by transit time, cost and risk.</p></li>
+        <li><h3>Heavy &amp; oversized cargo</h3><p>Route surveys and special permits for loads over 4.0 m high or 2.55 m wide on Uzbek roads, with escorts where required.</p></li>
+        <li><h3>Customs &amp; documents</h3><p>Customs strategy, HS classification and transit paperwork for every border on the route, aligned with certification.</p></li>
+        <li><h3>Delivery to site</h3><p>Scheduling, carrier selection and on-site coordination — from port or railhead to installation.</p></li>
+      </ul>
+      <div class="destination">
+        <span class="to">Key routes</span>
+        <span class="via">Middle Corridor (Black Sea – Caspian) · Rail from China · Road from Europe</span>
+      </div>
     </div>
   </section>
 

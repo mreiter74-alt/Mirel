@@ -136,6 +136,12 @@ p{margin:0}
 .supply-list h3{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
 .supply-list p{font-size:15px;color:var(--muted);line-height:1.55}
 
+/* ---------- Project logistics ---------- */
+.logi .cert-steps li{background:var(--surface);border-top-color:var(--gold)}
+.logi .cert-steps li::before{content:none}
+.logi .destination{background:var(--surface);border-left-color:var(--gold)}
+.logi .destination .to{color:var(--gold)}
+
 /* ---------- Advantages ---------- */
 .adv{background:var(--surface);border-top:1px solid var(--line)}
 .adv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,48px) clamp(32px,5vw,72px);margin-top:clamp(36px,5vw,56px)}
@@ -198,6 +204,7 @@ footer{background:var(--band);color:var(--band-ink)}
   <nav class="nav" aria-label="Asosiy menyu">
     <a href="#about">Biz haqimizda</a>
     <a href="#certification">Sertifikatlash</a>
+    <a href="#logistics">Logistika</a>
     <a href="#contact">Aloqa</a>
   </nav>
   <div class="lang" aria-label="Til"><a href="/" lang="en" hreflang="en">EN</a><a href="/de/" lang="de" hreflang="de">DE</a><a href="/ru/" lang="ru" hreflang="ru">RU</a><a href="/uz/" lang="uz" aria-current="true">UZ</a></div>
@@ -278,6 +285,28 @@ footer{background:var(--band);color:var(--band-ink)}
         <li><h3>Sinov va tasdiqlash</h3><p>Akkreditatsiyalangan laboratoriyalarda sinovlarni tashkil etamiz va sertifikatlash organidagi jarayonni tasdiqlangunga qadar kuzatib boramiz.</p></li>
         <li><h3>Bojxonaga tayyor</h3><p>Bojxona rasmiylashtiruvi va foydalanishga topshirish vaqtigacha amaldagi sertifikatlarni olasiz.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section id="logistics" class="logi" aria-labelledby="logi-title">
+    <div class="wrap">
+      <div class="cert-head">
+        <div>
+          <p class="eyebrow">Loyiha logistikasi</p>
+          <h2 id="logi-title">Markaziy Osiyoda loyiha logistikasi boʻyicha konsalting</h2>
+        </div>
+        <p>Oʻzbekiston dengizga chiqish uchun ikki davlat hududini kesib oʻtishi kerak boʻlgan dunyodagi ikki davlatdan biri: har bir ogʻir yoki gabaritdan tashqari yuk obyektga yetib borguncha kamida ikki chegarani kesib oʻtadi. Biz bunday tashishlarni boshidan oxirigacha rejalashtiramiz va har bir loyiha uchun eng ishonchli yoʻnalishni tanlaymiz.</p>
+      </div>
+      <ul class="cert-steps">
+        <li><h3>Yoʻnalishni ishlab chiqish</h3><p>Kaspiy orqali Oʻrta yoʻlak, Xitoydan temir yoʻl yoki Yevropadan avtomobil yoʻli — muddat, narx va xatarlar boʻyicha taqqoslash.</p></li>
+        <li><h3>Ogʻir va gabaritdan tashqari yuklar</h3><p>Oʻzbekiston yoʻllarida balandligi 4,0 m yoki kengligi 2,55 m dan ortiq yuklar uchun yoʻnalishni tekshirish va maxsus ruxsatnomalar, zarur boʻlsa kuzatuv bilan.</p></li>
+        <li><h3>Bojxona va hujjatlar</h3><p>Bojxona strategiyasi, TIF TN boʻyicha tasniflash va yoʻnalishdagi har bir chegara uchun tranzit hujjatlari — sertifikatlash bilan uygʻun holda.</p></li>
+        <li><h3>Obyektga yetkazib berish</h3><p>Jadvalni rejalashtirish, tashuvchilarni tanlash va joyida muvofiqlashtirish — portdan yoki temir yoʻl terminalidan montajgacha.</p></li>
+      </ul>
+      <div class="destination">
+        <span class="to">Asosiy yoʻnalishlar</span>
+        <span class="via">Oʻrta yoʻlak (Qora dengiz – Kaspiy) · Xitoydan temir yoʻl · Yevropadan avtomobil yoʻli</span>
+      </div>
     </div>
   </section>
 
