@@ -42,14 +42,14 @@
   var dcss = document.createElement('style');
   dcss.textContent =
     '.ny-layer{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}' +
-    '.ny-branch{position:absolute;top:0;width:clamp(200px,32vw,520px);height:auto;filter:drop-shadow(0 8px 10px rgba(0,10,30,.45))}' +
+    '.ny-branch{position:absolute;top:0;width:clamp(130px,19vw,300px);height:auto;filter:drop-shadow(0 8px 10px rgba(0,10,30,.45))}' +
     '.ny-branch.l{left:0}.ny-branch.r{right:0;transform:scaleX(-1)}' +
     '.ny-swag{position:absolute;left:0;top:0;width:100%;overflow:visible}' +
     '.ny-bulb{animation:ny-tw2 2.4s ease-in-out infinite}' +
     '@keyframes ny-tw2{0%,100%{opacity:1}50%{opacity:.4}}' +
-    'footer{position:relative}footer .ny-branch{width:clamp(160px,26vw,400px)}' +
+    'footer{position:relative}footer .ny-branch{width:clamp(110px,14vw,230px)}' +
     '.hero .nav,.hero .lang{z-index:3}' +
-    '@media (max-width:720px){.ny-branch{width:48vw}}' +
+    '@media (max-width:720px){.ny-branch{width:34vw}}' +
     '@media (prefers-reduced-motion: reduce){.ny-bulb{animation:none}}';
   document.head.appendChild(dcss);
 
