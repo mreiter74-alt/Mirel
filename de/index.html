@@ -136,6 +136,13 @@ p{margin:0}
 .supply-list h3{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
 .supply-list p{font-size:15px;color:var(--muted);line-height:1.55}
 
+/* ---------- Certification lead ---------- */
+.lead-card{margin-top:clamp(28px,4vw,40px);display:flex;align-items:center;gap:clamp(18px,3vw,32px);padding:clamp(16px,2.4vw,24px);border:1px solid var(--line);border-left:3px solid var(--turquoise);background:var(--bg);width:fit-content;max-width:100%;padding-right:clamp(24px,4vw,48px)}
+.lead-card img{width:clamp(96px,14vw,140px);aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:6px;flex:none;box-shadow:0 8px 22px rgba(10,20,50,.18)}
+.lead-card .who{display:grid;gap:8px}
+.lead-card .nm{font-family:var(--display);font-size:clamp(18px,2vw,24px);line-height:1.25;color:var(--ink);letter-spacing:.01em}
+.lead-card .role{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--turquoise);font-weight:600}
+
 /* ---------- Project logistics ---------- */
 .logi .cert-steps li{background:var(--surface);border-top-color:var(--gold)}
 .logi .cert-steps li::before{content:none}
@@ -285,6 +292,13 @@ footer{background:var(--band);color:var(--band-ink)}
         <li><h3>Prüfung &amp; Freigabe</h3><p>Wir koordinieren die Prüfungen mit akkreditierten Laboren und begleiten das Verfahren bei der Zertifizierungsstelle bis zur Freigabe.</p></li>
         <li><h3>Bereit für den Zoll</h3><p>Sie erhalten gültige Zertifikate rechtzeitig für Verzollung und Inbetriebnahme.</p></li>
       </ol>
+      <div class="lead-card">
+        <img src="/assets/team/nodirkhon-salikhov.jpg" alt="Nodirkhon Salikhov" width="480" height="600" loading="lazy">
+        <div class="who">
+          <div class="nm">Nodirkhon Salikhov</div>
+          <div class="role">Managing Partner, Zertifizierung</div>
+        </div>
+      </div>
     </div>
   </section>
 
