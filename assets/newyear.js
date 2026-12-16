@@ -42,8 +42,9 @@
   var dcss = document.createElement('style');
   dcss.textContent =
     '.ny-layer{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}' +
-    '.ny-branch{position:absolute;top:0;width:clamp(130px,19vw,300px);height:auto;filter:drop-shadow(0 8px 10px rgba(0,10,30,.45))}' +
+    '.ny-branch{position:absolute;top:0;width:clamp(130px,19vw,300px);filter:drop-shadow(0 8px 10px rgba(0,10,30,.45))}' +
     '.ny-branch.l{left:0}.ny-branch.r{right:0;transform:scaleX(-1)}' +
+    '.ny-branch img{display:block;width:100%;height:auto}.ny-branch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}' +
     '.ny-swag{position:absolute;left:0;top:0;width:100%;overflow:visible}' +
     '.ny-bulb{animation:ny-tw2 2.4s ease-in-out infinite}' +
     '@keyframes ny-tw2{0%,100%{opacity:1}50%{opacity:.4}}' +
@@ -53,12 +54,36 @@
     '@media (prefers-reduced-motion: reduce){.ny-bulb{animation:none}}';
   document.head.appendChild(dcss);
 
-  // Draws one snowy fir branch on a canvas and returns it as an <img> (drawn once, cached by seed).
+  // A short real fir sprig (public domain photo, Wikimedia Commons "Fir branch.jpg", cut out, snow added)
+  // with a small string of round glowing lights draped over it.
   function branch(seed, side) {
-    var img = document.createElement('img');
-    // real fir photo (public domain, Wikimedia Commons "Fir branch.jpg"), cut out, with snow and baubles added
-    img.className = 'ny-branch ' + side; img.alt = ''; img.decoding = 'async'; img.src = '/assets/fir-branch.webp';
-    return img;
+    var box = document.createElement('div'); box.className = 'ny-branch ' + side;
+    var img = document.createElement('img'); img.alt = ''; img.decoding = 'async'; img.src = '/assets/fir-branch.webp';
+    box.appendChild(img);
+    var svg = el('svg', { viewBox: '0 0 430 307', 'aria-hidden': 'true' }, box);
+    var defs = el('defs', {}, svg);
+    var cols = ['#ffd36b', '#ff4d4d', '#fff4d6', '#ffb13b', '#ff6b6b', '#fff4d6', '#ffd36b'];
+    cols.forEach(function (c, i) {
+      var gr = el('radialGradient', { id: 'nyg' + side + i }, defs);
+      el('stop', { offset: '0', 'stop-color': '#fff', 'stop-opacity': '1' }, gr);
+      el('stop', { offset: '.28', 'stop-color': c, 'stop-opacity': '1' }, gr);
+      el('stop', { offset: '.55', 'stop-color': c, 'stop-opacity': '.35' }, gr);
+      el('stop', { offset: '1', 'stop-color': c, 'stop-opacity': '0' }, gr);
+    });
+    // wire: two soft sags across the twigs
+    var P = [[6, 58], [95, 150], [200, 104], [300, 62], [392, 128]];
+    el('path', { d: 'M' + P[0] + ' Q' + P[1] + ' ' + P[2] + ' Q' + P[3] + ' ' + P[4], fill: 'none', stroke: '#2a2a1c', 'stroke-width': '2.2', opacity: '.85' }, svg);
+    function q(a, c, b, t) { var u = 1 - t; return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]; }
+    var pts = [[0, .22], [0, .55], [0, .85], [1, .18], [1, .48], [1, .76], [1, .99]];
+    pts.forEach(function (p, i) {
+      var xy = p[0] ? q(P[2], P[3], P[4], p[1]) : q(P[0], P[1], P[2], p[1]);
+      var g = el('g', { 'class': 'ny-bulb', style: 'animation-delay:' + (i * 0.37 % 2.4).toFixed(2) + 's' }, svg);
+      el('circle', { cx: xy[0], cy: xy[1] + 10, r: 30, fill: 'url(#nyg' + side + i + ')' }, g);
+      el('circle', { cx: xy[0], cy: xy[1] + 10, r: 8.5, fill: cols[i] }, g);
+      el('circle', { cx: xy[0] - 2.6, cy: xy[1] + 7.4, r: 2.6, fill: '#fff', opacity: '.9' }, g);
+      el('rect', { x: xy[0] - 3, y: xy[1] - 0.5, width: 6, height: 4.2, rx: 0.8, fill: '#3a3a2a' }, g);
+    });
+    return box;
   }
 
   function swag(width, sag) {
