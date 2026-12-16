@@ -136,6 +136,23 @@ p{margin:0}
 .supply-list h3{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
 .supply-list p{font-size:15px;color:var(--muted);line-height:1.55}
 
+/* ---------- Certification & permits ---------- */
+.cert-head .intro{display:grid;gap:14px;color:var(--muted);max-width:62ch}
+.cert-grid{list-style:none;margin:clamp(36px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(16px,2vw,24px)}
+.cert-grid li{padding:22px;border:1px solid var(--line);border-top:3px solid var(--turquoise);background:var(--bg);display:grid;gap:12px;align-content:start}
+.cert-grid h3{margin:0;font-size:17px;line-height:1.35;font-weight:700;color:var(--ink)}
+.cert-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.cert-grid ul li{all:unset;display:block;position:relative;padding-left:16px;font-size:15px;line-height:1.5;color:var(--muted)}
+.cert-grid ul li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.cert-sub{margin:clamp(40px,5vw,60px) 0 0;font-size:19px;font-weight:700;color:var(--ink)}
+.cert-steps.six{margin-top:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cert-steps.six li{gap:6px}
+.cert-steps.six p{font-size:16px;color:var(--ink);line-height:1.45}
+.cert-note{margin-top:clamp(24px,3vw,32px);display:flex;gap:14px;align-items:flex-start;padding:18px 22px;border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--bg);color:var(--ink);font-weight:500;max-width:880px}
+.cert-note svg{width:22px;height:22px;flex:none;color:var(--gold);margin-top:2px}
+@media (max-width:860px){.cert-steps.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cert-steps.six{grid-template-columns:minmax(0,1fr)}}
+
 /* ---------- Certification lead ---------- */
 .lead-card{margin-top:clamp(28px,4vw,40px);display:flex;align-items:center;gap:clamp(18px,3vw,32px);padding:clamp(16px,2.4vw,24px);border:1px solid var(--line);border-left:3px solid var(--turquoise);background:var(--bg);width:fit-content;max-width:100%;padding-right:clamp(24px,4vw,48px)}
 .lead-card img{width:clamp(96px,14vw,140px);aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:6px;flex:none;box-shadow:0 8px 22px rgba(10,20,50,.18)}
@@ -299,16 +316,32 @@ footer{background:var(--band);color:var(--band-ink)}
       <div class="cert-head">
         <div>
           <p class="eyebrow">Certification</p>
-          <h2 id="cert-title">Certification in Uzbekistan</h2>
+          <h2 id="cert-title">Certification and permits</h2>
         </div>
-        <p>Most industrial equipment and components imported into Uzbekistan need confirmation of conformity with national technical regulations. We take care of the certification process for you, so your goods clear customs and go into operation without delays.</p>
+        <div class="intro">
+          <p>We provide end-to-end services for product certification and for the permits required to import, export and clear goods through customs in the Republic of Uzbekistan.</p>
+          <p>Based on HS codes, technical specifications, intended use and import conditions, we determine which permits are required and guide you through every step of obtaining them.</p>
+        </div>
       </div>
-      <ol class="cert-steps">
-        <li><h3>Requirements check</h3><p>We determine which certificates or declarations of conformity your products need under Uzbek regulations.</p></li>
-        <li><h3>Documents</h3><p>We collect technical documentation from the manufacturer and prepare the application package.</p></li>
-        <li><h3>Testing &amp; approval</h3><p>We coordinate testing with accredited laboratories and work with the certification body until approval.</p></li>
-        <li><h3>Customs-ready</h3><p>You receive valid certificates in time for customs clearance and commissioning.</p></li>
+      <ul class="cert-grid">
+        <li><h3>Certification and conformity assessment</h3><ul><li>Certificates of conformity</li><li>Declarations of conformity</li><li>Laboratory testing</li><li>Metrological certification of measuring instruments</li></ul></li>
+        <li><h3>Sanitary and epidemiological control</h3><ul><li>Sanitary and epidemiological conclusions</li></ul></li>
+        <li><h3>Quarantine and phytosanitary control</h3><ul><li>Import quarantine permits</li><li>Quarantine inspection reports</li><li>Phytosanitary certificates</li></ul></li>
+        <li><h3>Veterinary control</h3><ul><li>Veterinary import permits</li><li>Veterinary certificates</li></ul></li>
+        <li><h3>Environmental control</h3><ul><li>Permits to import and export ozone-depleting substances and products containing them</li></ul></li>
+        <li><h3>Radio-electronic and telecom equipment</h3><ul><li>Permits to import radio-electronic devices and high-frequency equipment</li></ul></li>
+        <li><h3>Product labelling</h3><ul><li>Support with mandatory product labelling</li><li>Assistance with digital product marking</li></ul></li>
+      </ul>
+      <h3 class="cert-sub">End-to-end support</h3>
+      <ol class="cert-steps six">
+        <li><p>Preliminary review of legal requirements</p></li>
+        <li><p>Defining the list of required permits</p></li>
+        <li><p>Preparing and submitting documents</p></li>
+        <li><p>Arranging sampling and testing</p></li>
+        <li><p>Liaising with authorities and accredited bodies</p></li>
+        <li><p>Support until all permit procedures are complete</p></li>
       </ol>
+      <p class="cert-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 3 7v5c0 5 3.8 8.6 9 9.9 5.2-1.3 9-4.9 9-9.9V7z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Checking product requirements before shipment minimises the risk of delays, unexpected costs and downtime at customs clearance.</span></p>
       <div class="lead-card">
         <img src="/assets/team/nodirkhon-salikhov.jpg" alt="Nodirkhon Salikhov" width="480" height="600" loading="lazy">
         <div class="who">

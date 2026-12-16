@@ -136,6 +136,23 @@ p{margin:0}
 .supply-list h3{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
 .supply-list p{font-size:15px;color:var(--muted);line-height:1.55}
 
+/* ---------- Certification & permits ---------- */
+.cert-head .intro{display:grid;gap:14px;color:var(--muted);max-width:62ch}
+.cert-grid{list-style:none;margin:clamp(36px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(16px,2vw,24px)}
+.cert-grid li{padding:22px;border:1px solid var(--line);border-top:3px solid var(--turquoise);background:var(--bg);display:grid;gap:12px;align-content:start}
+.cert-grid h3{margin:0;font-size:17px;line-height:1.35;font-weight:700;color:var(--ink)}
+.cert-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.cert-grid ul li{all:unset;display:block;position:relative;padding-left:16px;font-size:15px;line-height:1.5;color:var(--muted)}
+.cert-grid ul li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.cert-sub{margin:clamp(40px,5vw,60px) 0 0;font-size:19px;font-weight:700;color:var(--ink)}
+.cert-steps.six{margin-top:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cert-steps.six li{gap:6px}
+.cert-steps.six p{font-size:16px;color:var(--ink);line-height:1.45}
+.cert-note{margin-top:clamp(24px,3vw,32px);display:flex;gap:14px;align-items:flex-start;padding:18px 22px;border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--bg);color:var(--ink);font-weight:500;max-width:880px}
+.cert-note svg{width:22px;height:22px;flex:none;color:var(--gold);margin-top:2px}
+@media (max-width:860px){.cert-steps.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cert-steps.six{grid-template-columns:minmax(0,1fr)}}
+
 /* ---------- Certification lead ---------- */
 .lead-card{margin-top:clamp(28px,4vw,40px);display:flex;align-items:center;gap:clamp(18px,3vw,32px);padding:clamp(16px,2.4vw,24px);border:1px solid var(--line);border-left:3px solid var(--turquoise);background:var(--bg);width:fit-content;max-width:100%;padding-right:clamp(24px,4vw,48px)}
 .lead-card img{width:clamp(96px,14vw,140px);aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:6px;flex:none;box-shadow:0 8px 22px rgba(10,20,50,.18)}
@@ -299,16 +316,32 @@ footer{background:var(--band);color:var(--band-ink)}
       <div class="cert-head">
         <div>
           <p class="eyebrow">Zertifizierung</p>
-          <h2 id="cert-title">Zertifizierung in Usbekistan</h2>
+          <h2 id="cert-title">Zertifizierung und Genehmigungen</h2>
         </div>
-        <p>Für die meisten Industrieanlagen und Komponenten, die nach Usbekistan eingeführt werden, ist ein Nachweis der Konformität mit den nationalen technischen Vorschriften erforderlich. Wir übernehmen den Zertifizierungsprozess für Sie, damit Ihre Waren ohne Verzögerung verzollt und in Betrieb genommen werden können.</p>
+        <div class="intro">
+          <p>Wir bieten umfassende Leistungen zur Produktzertifizierung und zur Beschaffung der Genehmigungsunterlagen, die für Import, Export und Zollabfertigung von Waren in der Republik Usbekistan erforderlich sind.</p>
+          <p>Anhand von Zolltarifnummern (HS-Codes), technischen Eigenschaften, Verwendungszweck und Einfuhrbedingungen ermitteln wir, welche Genehmigungen erforderlich sind, und begleiten das gesamte Verfahren.</p>
+        </div>
       </div>
-      <ol class="cert-steps">
-        <li><h3>Anforderungen prüfen</h3><p>Wir klären, welche Konformitätszertifikate oder -erklärungen Ihre Produkte nach usbekischem Recht benötigen.</p></li>
-        <li><h3>Unterlagen</h3><p>Wir beschaffen die technische Dokumentation beim Hersteller und stellen die Antragsunterlagen zusammen.</p></li>
-        <li><h3>Prüfung &amp; Freigabe</h3><p>Wir koordinieren die Prüfungen mit akkreditierten Laboren und begleiten das Verfahren bei der Zertifizierungsstelle bis zur Freigabe.</p></li>
-        <li><h3>Bereit für den Zoll</h3><p>Sie erhalten gültige Zertifikate rechtzeitig für Verzollung und Inbetriebnahme.</p></li>
+      <ul class="cert-grid">
+        <li><h3>Zertifizierung und Konformitätsbewertung</h3><ul><li>Konformitätszertifikate</li><li>Konformitätserklärungen</li><li>Organisation von Laborprüfungen</li><li>Metrologische Zulassung von Messgeräten</li></ul></li>
+        <li><h3>Sanitär-epidemiologische Kontrolle</h3><ul><li>Sanitär-epidemiologische Gutachten</li></ul></li>
+        <li><h3>Quarantäne- und Pflanzenschutzkontrolle</h3><ul><li>Quarantäne-Einfuhrgenehmigungen</li><li>Quarantäne-Inspektionsprotokolle</li><li>Pflanzengesundheitszeugnisse</li></ul></li>
+        <li><h3>Veterinärkontrolle</h3><ul><li>Veterinäre Einfuhrgenehmigungen</li><li>Veterinärzertifikate</li></ul></li>
+        <li><h3>Umweltkontrolle</h3><ul><li>Genehmigungen für Ein- und Ausfuhr ozonabbauender Stoffe und Produkte, die diese enthalten</li></ul></li>
+        <li><h3>Funk- und Telekommunikationstechnik</h3><ul><li>Einfuhrgenehmigungen für Funkanlagen und Hochfrequenzgeräte</li></ul></li>
+        <li><h3>Produktkennzeichnung</h3><ul><li>Begleitung der verpflichtenden Produktkennzeichnung</li><li>Unterstützung bei der digitalen Warenkennzeichnung</li></ul></li>
+      </ul>
+      <h3 class="cert-sub">Umfassende Begleitung</h3>
+      <ol class="cert-steps six">
+        <li><p>Vorabprüfung der gesetzlichen Anforderungen</p></li>
+        <li><p>Ermittlung der erforderlichen Genehmigungen</p></li>
+        <li><p>Vorbereitung und Einreichung der Unterlagen</p></li>
+        <li><p>Organisation von Probenahme und Prüfungen</p></li>
+        <li><p>Abstimmung mit Behörden und akkreditierten Stellen</p></li>
+        <li><p>Begleitung bis zum Abschluss aller Genehmigungsverfahren</p></li>
       </ol>
+      <p class="cert-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 3 7v5c0 5 3.8 8.6 9 9.9 5.2-1.3 9-4.9 9-9.9V7z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Eine Prüfung der Produktanforderungen vor dem Versand minimiert das Risiko von Verzögerungen, unvorhergesehenen Kosten und Stillstand bei der Zollabfertigung.</span></p>
       <div class="lead-card">
         <img src="/assets/team/nodirkhon-salikhov.jpg" alt="Nodirkhon Salikhov" width="480" height="600" loading="lazy">
         <div class="who">
