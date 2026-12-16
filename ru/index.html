@@ -143,6 +143,23 @@ p{margin:0}
 .lead-card .nm{font-family:var(--display);font-size:clamp(18px,2vw,24px);line-height:1.25;color:var(--ink);letter-spacing:.01em}
 .lead-card .role{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--turquoise);font-weight:600}
 
+/* ---------- Lead contact button ---------- */
+.lead-contact{position:relative;margin-top:6px;width:max-content}
+.lead-contact summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:var(--turquoise);color:#fff;font-weight:700;font-size:14px;letter-spacing:.04em;user-select:none;transition:filter .2s}
+.lead-contact summary::-webkit-details-marker{display:none}
+.lead-contact summary:hover{filter:brightness(1.08)}
+.lead-contact summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.lead-contact summary svg{width:16px;height:16px;transition:transform .2s}
+.lead-contact[open] summary svg{transform:rotate(180deg)}
+.lead-contact .opts{position:absolute;z-index:5;top:calc(100% + 8px);left:0;display:grid;gap:6px;min-width:250px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px rgba(10,20,50,.18)}
+.lead-contact .opts a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.lead-contact .opts a:hover,.lead-contact .opts a:focus-visible{background:var(--bg)}
+.lead-contact .opts small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.lead-contact .ico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff}
+.lead-contact .ico svg{width:18px;height:18px}
+.lead-contact .wa .ico{background:#25d366}.lead-contact .em .ico{background:var(--navy)}
+@media (max-width:560px){.lead-card{flex-direction:column;align-items:flex-start;width:100%}.lead-card .who{width:100%}.lead-contact{width:auto}.lead-contact .opts{position:static;margin-top:8px;min-width:0;padding:6px}.lead-contact .opts a{padding:8px 6px;gap:10px}.lead-contact .opts small{overflow-wrap:anywhere}}
+
 /* ---------- Project logistics ---------- */
 .logi .cert-steps li{background:var(--surface);border-top-color:var(--gold)}
 .logi .cert-steps li::before{content:none}
@@ -297,6 +314,13 @@ footer{background:var(--band);color:var(--band-ink)}
         <div class="who">
           <div class="nm">Nodirkhon Salikhov</div>
           <div class="role">Управляющий партнёр по сертификации</div>
+          <details class="lead-contact">
+            <summary>Связаться <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="opts">
+              <a class="wa" href="https://wa.me/998998336519" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg></span><span>WhatsApp<small>+998 99 833 65 19</small></span></a>
+              <a class="em" href="mailto:info@mirelprosolutions.com"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span>Email<small>info@mirelprosolutions.com</small></span></a>
+            </div>
+          </details>
         </div>
       </div>
     </div>
