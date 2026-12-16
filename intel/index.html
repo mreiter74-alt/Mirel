@@ -67,6 +67,7 @@ details.mail summary::-webkit-details-marker{display:none}
 .tag.imp{background:#e4002b;color:#fff;font-weight:700}
 .tag.gts{background:#16224a;color:#f2c86b;font-weight:700}
 .tag.tr{background:var(--bg);box-shadow:inset 0 0 0 2px var(--red);color:var(--ink);font-weight:600}
+.ctc{margin-top:8px;padding:10px 12px;background:var(--chip);border-left:3px solid #c8102e;font-size:15px}.ctc div{margin-top:4px}
 .trs{margin:16px 0 0;padding:12px 14px;background:var(--chip);font-size:15px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .lang{display:flex;flex:none;border:2px solid var(--ink)}
@@ -236,7 +237,7 @@ function renderEx(s){
  L.innerHTML=`<p class="trs">${esc(t.exH(E.length))}</p>`+(E.length?E.map(e=>{const r=rel(e);return `<article class="it"><div class="dt">${esc(cn(e.home))}<small>${e.kind==='capital'?t.exC:t.exK}</small></div>
  <div>${a(e.site,e.name)}<div class="meta">${esc(e.sector)} · ${esc(t.exM)}: ${esc((e.markets||[]).map(mk).join(', '))}</div>
  <div class="note">${esc(e.note_ru)}</div>
- ${e.contact?`<div class="note"><b>${t.exT}:</b> ${esc(e.contact)}</div>`:''}
+ ${e.contact?`<div class="ctc"><b>☎ ${t.exT}</b>${(Array.isArray(e.contact)?e.contact:[e.contact]).map(c=>`<div>${esc(c)}</div>`).join('')}</div>`:''}
  <div class="meta also">${t.exS}: ${(e.sources||[]).map(x=>a(x.url,x.name)).join(' · ')}</div>
  ${r.length?`<div class="meta also">${t.exN}: ${r.map(i=>a(i.url,i.title)).join(' · ')}</div>`:''}</div></article>`}).join(''):`<p class="empty">${t.empty}</p>`)}
 function render(){
