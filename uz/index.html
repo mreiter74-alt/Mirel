@@ -238,6 +238,44 @@ footer{background:var(--band);color:var(--band-ink)}
 .cert-steps p{font-size:15px;color:var(--muted);line-height:1.55}
 @media (max-width:860px){.cert-head{grid-template-columns:minmax(0,1fr)}.cert-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:680px){.cert-steps{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Quote request ---------- */
+.nav a.cta{background:var(--gold);color:#fff;border:0;border-radius:3px;padding:6px 14px;text-shadow:none}
+.nav a.cta:hover{background:#a37420;border:0}
+.quote{background:var(--band);color:var(--band-ink);padding-block:clamp(44px,6vw,72px)}
+.quote .eyebrow{color:var(--gold)}
+.quote-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:start}
+.quote h2{color:#fff;margin:0 0 14px}
+.quote .q-intro p{color:rgba(223,228,241,.78);max-width:46ch}
+.quote form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.quote label{display:grid;gap:6px;font-size:13px;font-weight:600;letter-spacing:.02em;color:rgba(223,228,241,.85);min-width:0}
+.quote .full{grid-column:1 / -1}
+.quote input,.quote select,.quote textarea{font:inherit;font-size:16px;color:#16203d;background:#fff;border:1px solid transparent;border-radius:4px;padding:11px 12px;width:100%;min-width:0}
+.quote textarea{min-height:96px;resize:vertical}
+.quote input:focus,.quote select:focus,.quote textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.quote button{font:inherit;font-weight:700;font-size:16px;color:#fff;background:var(--gold);border:0;border-radius:4px;padding:13px 22px;cursor:pointer;justify-self:start}
+.quote button:hover{background:#a37420}
+.quote .q-note{grid-column:1 / -1;font-size:13px;color:rgba(223,228,241,.6);margin:0}
+@media (max-width:860px){.quote-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.quote form{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Photo band ---------- */
+.photos{padding-block:clamp(48px,6vw,80px);background:var(--bg)}
+.photo-grid{list-style:none;margin:clamp(28px,4vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.photo-grid li{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:4/3;background:#0b2a4a}
+.photo-grid img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.photo-grid li:hover img{transform:scale(1.05)}
+.photo-grid span{position:absolute;inset:auto 0 0;padding:48px 14px 12px;color:#fff;font-weight:700;font-size:15px;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,.6);background:linear-gradient(to top,rgba(8,18,40,.92) 0%,rgba(8,18,40,.7) 45%,rgba(8,18,40,0))}
+.credits{font-size:11px;opacity:.45;margin-top:6px;max-width:760px}
+.credits a{color:inherit}
+@media (max-width:860px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion: reduce){.photo-grid img{transition:none}}
+
+/* ---------- Cargo types ---------- */
+.logi .cargo-sub{margin:clamp(36px,4.5vw,52px) 0 0;font-size:19px;font-weight:700;color:var(--ink)}
+.logi .cargo{margin-top:18px}
+.logi .destination + .destination{margin-top:12px}
+.logi .cargo + p{margin-top:clamp(28px,3.5vw,40px)}
 </style>
 
 </head>
@@ -253,11 +291,32 @@ footer{background:var(--band);color:var(--band-ink)}
     <a href="#certification">Sertifikatlash</a>
     <a href="#logistics">Maslahat</a>
     <a href="#contact">Aloqa</a>
+    <a class="cta" href="#quote">Hisob-kitobga ariza</a>
   </nav>
   <div class="lang" aria-label="Til"><a href="/" lang="en" hreflang="en">EN</a><a href="/de/" lang="de" hreflang="de">DE</a><a href="/ru/" lang="ru" hreflang="ru">RU</a><a href="/uz/" lang="uz" aria-current="true">UZ</a></div>
 </header>
 
 <main>
+  <section id="quote" class="quote" aria-labelledby="quote-title">
+    <div class="wrap quote-grid">
+      <div class="q-intro">
+        <p class="eyebrow">Hisob-kitobga ariza</p>
+        <h2 id="quote-title">Vazifangizni yozing — biz hisob-kitob tayyorlaymiz</h2>
+        <p>Kerakli uskuna, ehtiyot qismlar yoki xizmatni koʻrsating. Biz mavjudligi, yetkazib berish muddati va zarur hujjatlarni tekshirib, narx bilan qaytamiz.</p>
+      </div>
+      <form id="quote-form" data-subj="Hisob-kitobga ariza">
+        <label class="full">Xizmat<select name="service" data-k="Xizmat"><option>Uskuna va ehtiyot qismlar yetkazib berish</option><option>Sertifikatlash va ruxsat hujjatlari</option><option>Loyiha logistikasi boʻyicha maslahat</option></select></label>
+        <label>Ism<input name="name" autocomplete="name" required data-k="Ism"></label>
+        <label>Kompaniya<input name="company" autocomplete="organization" data-k="Kompaniya"></label>
+        <label>Telefon / WhatsApp<input name="phone" type="tel" autocomplete="tel" data-k="Telefon / WhatsApp"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" data-k="Email"></label>
+        <label class="full">Tafsilotlar<textarea name="details" required placeholder="Nomi yoki artikullar, miqdori, ogʻirligi va oʻlchamlari, qayerdan va qayerga" data-k="Tafsilotlar"></textarea></label>
+        <button type="submit">Arizani yuborish</button>
+        <p class="q-note">Pochta dasturingiz info@mirelprosolutions.com manziliga tayyor xat bilan ochiladi.</p>
+      </form>
+    </div>
+  </section>
+
   <section id="about">
     <div class="wrap">
       <div class="about-grid">
@@ -313,6 +372,19 @@ footer{background:var(--band);color:var(--band-ink)}
         <li><h3>Ehtiyot qismlar</h3><p>Ishlab turgan uskunalar uchun original ehtiyot qismlar.</p></li>
         <li><h3>Butlovchi qismlar</h3><p>Texnik xizmat, modernizatsiya va yangi liniyalar uchun import butlovchi qismlar.</p></li>
         <li><h3>Buyurtma mahsulotlar</h3><p>Mavjud yoki yangi loyihalangan uskunalar uchun buyurtma asosida tayyorlanadigan detallar.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="photos" aria-labelledby="photos-title">
+    <div class="wrap">
+      <p class="eyebrow">Logistika</p>
+      <h2 id="photos-title">Dengiz, temir yoʻl va avtotransport orqali — obyektingizgacha</h2>
+      <ul class="photo-grid">
+        <li><img src="/assets/photos/port-cranes.webp" alt="Dengiz tashuvlari va portda ishlov berish" width="960" height="720" loading="lazy" decoding="async"><span>Dengiz tashuvlari va portda ishlov berish</span></li>
+        <li><img src="/assets/photos/heavy-cargo.webp" alt="Ogʻir va gabaritdan tashqari yuklar" width="960" height="720" loading="lazy" decoding="async"><span>Ogʻir va gabaritdan tashqari yuklar</span></li>
+        <li><img src="/assets/photos/container-train.webp" alt="Temir yoʻl konteyner tashuvlari" width="960" height="720" loading="lazy" decoding="async"><span>Temir yoʻl konteyner tashuvlari</span></li>
+        <li><img src="/assets/photos/container-terminal.webp" alt="Konteyner terminallari va qayta yuklash" width="960" height="720" loading="lazy" decoding="async"><span>Konteyner terminallari va qayta yuklash</span></li>
       </ul>
     </div>
   </section>
@@ -384,6 +456,17 @@ footer{background:var(--band);color:var(--band-ink)}
         <span class="to">Asosiy yoʻnalishlar</span>
         <span class="via">Oʻrta yoʻlak (Qora dengiz – Kaspiy) · Xitoydan temir yoʻl · Yevropadan avtomobil yoʻli</span>
       </div>
+      <div class="destination">
+        <span class="to">Oʻzbekistondan keyingi yetkazib berish</span>
+        <span class="via">Janubiy Qozogʻiston · Oʻsh (Qirgʻiziston) · Tojikiston · Afgʻoniston · Pokiston</span>
+      </div>
+      <h3 class="cargo-sub">Maslahat beradigan yuk turlari</h3>
+      <ul class="cert-steps cargo">
+        <li><h3>Shoshilinch va qimmatbaho yuklar</h3><p>Shoshilinch va qimmatbaho yuklarni havo orqali yetkazish.</p></li>
+        <li><h3>Alohida transport (FTL)</h3><p>Begona yuklar bilan birlashtirmasdan tashish.</p></li>
+        <li><h3>Yigʻma yuklar (LCL, LTL)</h3><p>Bir nechta joʻnatuvchining yuklarini bitta transport yoki konteynerda birlashtirish.</p></li>
+        <li><h3>Gabaritdan tashqari yuklar</h3><p>Oʻlchamlari standartdan oshadigan yuklarni tashish.</p></li>
+      </ul>
       <p><a class="consult" href="mailto:info@mirelprosolutions.com?subject=Markaziy%20Osiyoda%20loyiha%20logistikasi%20bo%CA%BByicha%20maslahat">Maslahat soʻrash →</a></p>
     </div>
   </section>
@@ -427,10 +510,18 @@ footer{background:var(--band);color:var(--band-ink)}
       <div><dt>Ofis</dt><dd>Apostol Karamitev koʻchasi, 10<br>5-qavat, 14-ofis<br>8000 Burgas, Bolgariya</dd></div>
     </dl>
     <p class="legal">© 2026 Mirel Pro Solutions Ltd. Barcha huquqlar himoyalangan.</p>
+    <p class="credits">Rasmlar: Gazouya-japan, Goldhofer AG, JoachimKohler-HB (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener">CC BY-SA 4.0</a>), Guillaume Baviere (<a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener">CC BY 2.0</a>), <a href="https://commons.wikimedia.org/" rel="noopener">Wikimedia Commons</a>; cropped.</p>
   </div>
 </footer>
 
 <script src="/assets/newyear.js" defer></script>
+<script>
+(function(){var f=document.getElementById('quote-form');if(!f)return;
+f.addEventListener('submit',function(e){e.preventDefault();var lines=[];
+Array.prototype.forEach.call(f.querySelectorAll('[data-k]'),function(el){var v=(el.value||'').trim();if(v)lines.push(el.getAttribute('data-k')+': '+v);});
+var s=f.getAttribute('data-subj')+' — '+f.querySelector('select').value;
+location.href='mailto:info@mirelprosolutions.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(lines.join('\n'));});})();
+</script>
 <script>
 /* WhatsApp link is assembled only on click, so the number is not shown on the page */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-wa]');if(!a)return;e.preventDefault();
