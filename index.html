@@ -95,7 +95,7 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2
 .lang a{color:#fff;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.08em;padding:5px 8px;border:1px solid rgba(255,255,255,.45);border-radius:3px;text-shadow:0 1px 6px rgba(0,20,50,.5);background:rgba(10,30,60,.18)}
 .lang a[aria-current="true"]{background:#fff;color:#16224a;text-shadow:none;border-color:#fff}
 @media (max-width:680px){.nav{justify-content:flex-start}}
-@media (max-width:960px){
+@media (max-width:1180px){
   .hero{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--band);padding:calc(10px + env(safe-area-inset-top,0px)) var(--gutter-r) 10px var(--gutter-l)}
   .hero-art{order:3;flex:0 0 auto;width:calc(100% + var(--gutter-l) + var(--gutter-r));max-width:none;margin:2px calc(-1 * var(--gutter-r)) -10px calc(-1 * var(--gutter-l))}
   .nav,.lang{position:static;padding:0;inset:auto}
@@ -275,7 +275,31 @@ footer{background:var(--band);color:var(--band-ink)}
 .logi .cargo-sub{margin:clamp(36px,4.5vw,52px) 0 0;font-size:19px;font-weight:700;color:var(--ink)}
 .logi .cargo{margin-top:18px}
 .logi .destination + .destination{margin-top:12px}
-.logi .cargo + p{margin-top:clamp(28px,3.5vw,40px)}
+.logi .destination + p{margin-top:clamp(28px,3.5vw,40px)}
+
+/* ---------- Multimodal ---------- */
+.multi{background:var(--surface);border-block:1px solid var(--line)}
+.multi .photo-grid{margin-top:clamp(32px,4.5vw,48px)}
+.multi .cargo-sub{margin:clamp(36px,4.5vw,52px) 0 0;font-size:19px;font-weight:700;color:var(--ink)}
+.multi .cert-steps li{background:var(--bg);border-top-color:var(--gold)}
+.multi .cert-steps li::before{content:none}
+.multi .cargo{margin-top:18px}
+.multi .destination{margin-top:clamp(28px,3.5vw,40px);background:var(--bg);border-left-color:var(--gold)}
+.multi .destination .to{color:var(--gold)}
+.multi .consult{display:inline-block;margin-top:clamp(28px,3.5vw,40px);background:var(--navy);color:#fff;font-weight:700;padding:14px 22px;border-radius:4px;text-decoration:none}
+.multi .consult:hover{text-decoration:underline}
+
+/* ---------- Wide nav with six items ---------- */
+@media (min-width:1181px){
+  .nav{padding-right:calc(var(--gutter-r) + 210px);gap:clamp(14px,1.9vw,30px)}
+  .nav a{font-size:clamp(14px,1.18vw,18px)}
+}
+/* ---------- Back to top ---------- */
+.to-top{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#fff;box-shadow:0 6px 18px rgba(8,18,40,.3);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:#a37420}
+.to-top svg{width:22px;height:22px}
+@media (prefers-reduced-motion: reduce){.to-top{transition:none}}
 </style>
 
 </head>
@@ -289,7 +313,8 @@ footer{background:var(--band);color:var(--band-ink)}
   <nav class="nav" aria-label="Main">
     <a href="#about">About Us</a>
     <a href="#certification">Certification</a>
-    <a href="#logistics">Logistics consulting</a>
+    <a href="#logistics">Project Logistics Consulting</a>
+    <a href="#multimodal">Multimodal Logistics</a>
     <a href="#contact">Contact Us</a>
     <a class="cta" href="#quote">Request a quote</a>
   </nav>
@@ -305,7 +330,7 @@ footer{background:var(--band);color:var(--band-ink)}
         <p>Describe the equipment, spare parts or service you need. We check availability, delivery time and required documents, and come back to you with a price.</p>
       </div>
       <form id="quote-form" data-subj="Quote request">
-        <label class="full">Service<select name="service" data-k="Service"><option>Equipment & spare parts supply</option><option>Certification & permits</option><option>Project logistics consulting</option></select></label>
+        <label class="full">Service<select name="service" data-k="Service"><option>Equipment & spare parts supply</option><option>Certification & permits</option><option>Project logistics consulting</option><option>Multimodal freight</option></select></label>
         <label>Name<input name="name" autocomplete="name" required data-k="Name"></label>
         <label>Company<input name="company" autocomplete="organization" data-k="Company"></label>
         <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" data-k="Phone / WhatsApp"></label>
@@ -372,19 +397,6 @@ footer{background:var(--band);color:var(--band-ink)}
         <li><h3>Spare parts</h3><p>Original replacement parts for equipment already in operation.</p></li>
         <li><h3>Components</h3><p>Imported components for maintenance, upgrades and new lines.</p></li>
         <li><h3>Custom products</h3><p>Made-to-order parts for existing or newly designed equipment.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="photos" aria-labelledby="photos-title">
-    <div class="wrap">
-      <p class="eyebrow">Logistics</p>
-      <h2 id="photos-title">By sea, rail and road — all the way to your site</h2>
-      <ul class="photo-grid">
-        <li><img src="/assets/photos/port-cranes.webp" alt="Sea freight and port handling" width="960" height="720" loading="lazy" decoding="async"><span>Sea freight and port handling</span></li>
-        <li><img src="/assets/photos/heavy-cargo.webp" alt="Heavy and oversized cargo" width="960" height="720" loading="lazy" decoding="async"><span>Heavy and oversized cargo</span></li>
-        <li><img src="/assets/photos/container-train.webp" alt="Container rail freight" width="960" height="720" loading="lazy" decoding="async"><span>Container rail freight</span></li>
-        <li><img src="/assets/photos/container-terminal.webp" alt="Container terminals and transshipment" width="960" height="720" loading="lazy" decoding="async"><span>Container terminals and transshipment</span></li>
       </ul>
     </div>
   </section>
@@ -456,18 +468,37 @@ footer{background:var(--band);color:var(--band-ink)}
         <span class="to">Key routes</span>
         <span class="via">Middle Corridor (Black Sea – Caspian) · Rail from China · Road from Europe</span>
       </div>
-      <div class="destination">
-        <span class="to">Onward delivery from Uzbekistan</span>
-        <span class="via">Southern Kazakhstan · Osh (Kyrgyzstan) · Tajikistan · Afghanistan · Pakistan</span>
+      <p><a class="consult" href="mailto:info@mirelprosolutions.com?subject=Project%20logistics%20consulting%20for%20Central%20Asia">Request a consultation →</a></p>
+    </div>
+  </section>
+
+  <section id="multimodal" class="multi" aria-labelledby="multi-title">
+    <div class="wrap">
+      <div class="cert-head">
+        <div>
+          <p class="eyebrow">Multimodal Logistics</p>
+          <h2 id="multi-title">Multimodal freight to Central Asia</h2>
+        </div>
+        <p>We combine sea, rail, road and air transport to bring cargo from Europe, Asia and America to Uzbekistan and neighbouring countries on the route that best fits your deadline and budget.</p>
       </div>
-      <h3 class="cargo-sub">Types of cargo we advise on</h3>
+      <ul class="photo-grid">
+        <li><img src="/assets/photos/port-cranes.webp" alt="Sea freight and port handling" width="960" height="720" loading="lazy" decoding="async"><span>Sea freight and port handling</span></li>
+        <li><img src="/assets/photos/heavy-cargo.webp" alt="Heavy and oversized cargo" width="960" height="720" loading="lazy" decoding="async"><span>Heavy and oversized cargo</span></li>
+        <li><img src="/assets/photos/container-train.webp" alt="Container rail freight" width="960" height="720" loading="lazy" decoding="async"><span>Container rail freight</span></li>
+        <li><img src="/assets/photos/container-terminal.webp" alt="Container terminals and transshipment" width="960" height="720" loading="lazy" decoding="async"><span>Container terminals and transshipment</span></li>
+      </ul>
+      <h3 class="cargo-sub">Types of cargo</h3>
       <ul class="cert-steps cargo">
         <li><h3>Urgent and high-value cargo</h3><p>Air freight for time-critical and expensive shipments.</p></li>
         <li><h3>Full truckload (FTL)</h3><p>Dedicated transport without consolidation with third-party cargo.</p></li>
         <li><h3>Groupage (LCL, LTL)</h3><p>Consolidation of cargo from several shippers in one vehicle or container.</p></li>
         <li><h3>Oversized cargo</h3><p>Transport of cargo whose dimensions exceed standard limits.</p></li>
       </ul>
-      <p><a class="consult" href="mailto:info@mirelprosolutions.com?subject=Project%20logistics%20consulting%20for%20Central%20Asia">Request a consultation →</a></p>
+      <div class="destination">
+        <span class="to">Onward delivery from Uzbekistan</span>
+        <span class="via">Southern Kazakhstan · Osh (Kyrgyzstan) · Tajikistan · Afghanistan · Pakistan</span>
+      </div>
+      <p><a class="consult" href="#quote">Request a quote →</a></p>
     </div>
   </section>
 
@@ -496,6 +527,7 @@ footer{background:var(--band);color:var(--band-ink)}
     </div>
   </section>
 </main>
+<a class="to-top" href="#" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
 <footer id="contact">
   <div class="wrap foot">
@@ -515,6 +547,11 @@ footer{background:var(--band);color:var(--band-ink)}
 </footer>
 
 <script src="/assets/newyear.js" defer></script>
+<script>
+(function(){var b=document.querySelector('.to-top');if(!b)return;
+function u(){b.classList.toggle('show',window.scrollY>600)}window.addEventListener('scroll',u,{passive:true});u();
+b.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'',location.pathname);});})();
+</script>
 <script>
 (function(){var f=document.getElementById('quote-form');if(!f)return;
 f.addEventListener('submit',function(e){e.preventDefault();var lines=[];
