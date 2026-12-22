@@ -564,6 +564,14 @@ section:not(.intro):not(.quote):not(.page-intro) .eyebrow,.lead-card .role{color
 footer .credits,footer .credits a{color:#a3aac0}
 footer .credits{opacity:1}
 .lead-contact summary{background:#117076}
+
+/* ---------- IOR head with partner photo ---------- */
+.ior-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,72px);align-items:center}
+.ior-head .ior-text h2{margin:0 0 20px}
+.ior-head .lead-card.ior-lead{margin:0;width:clamp(230px,22vw,280px);flex-direction:column;align-items:stretch;text-align:left;padding:18px}
+.ior-head .lead-card.ior-lead img{width:100%;aspect-ratio:4/5}
+.ior-head .lead-card.ior-lead .role{letter-spacing:.14em;line-height:1.5}
+@media (max-width:760px){.ior-head{grid-template-columns:1fr}.ior-head .lead-card.ior-lead{width:100%;flex-direction:row;align-items:center}.ior-head .lead-card.ior-lead img{width:110px}}
 </style>
 
 </head>
@@ -652,13 +660,12 @@ footer .credits{opacity:1}
   <span id="certification" aria-hidden="true"></span>
   <section id="ior" class="ior" aria-labelledby="ior-title">
     <div class="wrap">
-      <div class="cert-head">
-        <div>
+      <div class="ior-head">
+        <div class="ior-text">
           <p class="eyebrow">IOR &amp; Zertifizierung · Usbekistan</p>
           <h2 id="ior-title">Importer of Record und Produktzertifizierung in Usbekistan</h2>
+          <p class="msg">Treten Sie mit Sicherheit in den usbekischen Markt ein. Wir unterstützen internationale Unternehmen bei Importverfahren, Produktzertifizierung und regulatorischen Anforderungen über unser lokales Partnernetz.</p>
         </div>
-        <p class="msg">Treten Sie mit Sicherheit in den usbekischen Markt ein. Wir unterstützen internationale Unternehmen bei Importverfahren, Produktzertifizierung und regulatorischen Anforderungen über unser lokales Partnernetz.</p>
-      </div>
       <div class="lead-card ior-lead">
         <img src="/assets/team/nodirkhon-salikhov.jpg" alt="Nodirkhon Salikhov" width="480" height="600" loading="lazy">
         <div class="who">
@@ -672,6 +679,7 @@ footer .credits{opacity:1}
             </div>
           </details>
         </div>
+      </div>
       </div>
       <div class="callout">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>

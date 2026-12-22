@@ -368,6 +368,7 @@ footer{background:var(--band);color:var(--band-ink)}
 
 
 
+
 /* ---------- Landing pages ---------- */
 .hero.sub{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;background:var(--band);padding:calc(14px + env(safe-area-inset-top,0px)) var(--gutter-r) 14px var(--gutter-l)}
 .hero.sub .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--display);font-size:15px;letter-spacing:.1em;white-space:nowrap}
@@ -427,3 +428,11 @@ section:not(.intro):not(.quote):not(.page-intro) .eyebrow,.lead-card .role{color
 footer .credits,footer .credits a{color:#a3aac0}
 footer .credits{opacity:1}
 .lead-contact summary{background:#117076}
+
+/* ---------- IOR head with partner photo ---------- */
+.ior-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,72px);align-items:center}
+.ior-head .ior-text h2{margin:0 0 20px}
+.ior-head .lead-card.ior-lead{margin:0;width:clamp(230px,22vw,280px);flex-direction:column;align-items:stretch;text-align:left;padding:18px}
+.ior-head .lead-card.ior-lead img{width:100%;aspect-ratio:4/5}
+.ior-head .lead-card.ior-lead .role{letter-spacing:.14em;line-height:1.5}
+@media (max-width:760px){.ior-head{grid-template-columns:1fr}.ior-head .lead-card.ior-lead{width:100%;flex-direction:row;align-items:center}.ior-head .lead-card.ior-lead img{width:110px}}
