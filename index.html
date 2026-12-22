@@ -270,6 +270,12 @@ footer{background:var(--band);color:var(--band-ink)}
 .credits a{color:inherit}
 @media (max-width:860px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion: reduce){.photo-grid img{transition:none}}
+
+/* ---------- Cargo types ---------- */
+.logi .cargo-sub{margin:clamp(36px,4.5vw,52px) 0 0;font-size:19px;font-weight:700;color:var(--ink)}
+.logi .cargo{margin-top:18px}
+.logi .destination + .destination{margin-top:12px}
+.logi .cargo + p{margin-top:clamp(28px,3.5vw,40px)}
 </style>
 
 </head>
@@ -450,6 +456,17 @@ footer{background:var(--band);color:var(--band-ink)}
         <span class="to">Key routes</span>
         <span class="via">Middle Corridor (Black Sea – Caspian) · Rail from China · Road from Europe</span>
       </div>
+      <div class="destination">
+        <span class="to">Onward delivery from Uzbekistan</span>
+        <span class="via">Southern Kazakhstan · Osh (Kyrgyzstan) · Tajikistan · Afghanistan · Pakistan</span>
+      </div>
+      <h3 class="cargo-sub">Types of cargo we advise on</h3>
+      <ul class="cert-steps cargo">
+        <li><h3>Urgent and high-value cargo</h3><p>Air freight for time-critical and expensive shipments.</p></li>
+        <li><h3>Full truckload (FTL)</h3><p>Dedicated transport without consolidation with third-party cargo.</p></li>
+        <li><h3>Groupage (LCL, LTL)</h3><p>Consolidation of cargo from several shippers in one vehicle or container.</p></li>
+        <li><h3>Oversized cargo</h3><p>Transport of cargo whose dimensions exceed standard limits.</p></li>
+      </ul>
       <p><a class="consult" href="mailto:info@mirelprosolutions.com?subject=Project%20logistics%20consulting%20for%20Central%20Asia">Request a consultation →</a></p>
     </div>
   </section>
