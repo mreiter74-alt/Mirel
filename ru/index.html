@@ -95,7 +95,7 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2
 .lang a{color:#fff;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.08em;padding:5px 8px;border:1px solid rgba(255,255,255,.45);border-radius:3px;text-shadow:0 1px 6px rgba(0,20,50,.5);background:rgba(10,30,60,.18)}
 .lang a[aria-current="true"]{background:#fff;color:#16224a;text-shadow:none;border-color:#fff}
 @media (max-width:680px){.nav{justify-content:flex-start}}
-@media (max-width:960px){
+@media (max-width:1180px){
   .hero{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--band);padding:calc(10px + env(safe-area-inset-top,0px)) var(--gutter-r) 10px var(--gutter-l)}
   .hero-art{order:3;flex:0 0 auto;width:calc(100% + var(--gutter-l) + var(--gutter-r));max-width:none;margin:2px calc(-1 * var(--gutter-r)) -10px calc(-1 * var(--gutter-l))}
   .nav,.lang{position:static;padding:0;inset:auto}
@@ -275,7 +275,31 @@ footer{background:var(--band);color:var(--band-ink)}
 .logi .cargo-sub{margin:clamp(36px,4.5vw,52px) 0 0;font-size:19px;font-weight:700;color:var(--ink)}
 .logi .cargo{margin-top:18px}
 .logi .destination + .destination{margin-top:12px}
-.logi .cargo + p{margin-top:clamp(28px,3.5vw,40px)}
+.logi .destination + p{margin-top:clamp(28px,3.5vw,40px)}
+
+/* ---------- Multimodal ---------- */
+.multi{background:var(--surface);border-block:1px solid var(--line)}
+.multi .photo-grid{margin-top:clamp(32px,4.5vw,48px)}
+.multi .cargo-sub{margin:clamp(36px,4.5vw,52px) 0 0;font-size:19px;font-weight:700;color:var(--ink)}
+.multi .cert-steps li{background:var(--bg);border-top-color:var(--gold)}
+.multi .cert-steps li::before{content:none}
+.multi .cargo{margin-top:18px}
+.multi .destination{margin-top:clamp(28px,3.5vw,40px);background:var(--bg);border-left-color:var(--gold)}
+.multi .destination .to{color:var(--gold)}
+.multi .consult{display:inline-block;margin-top:clamp(28px,3.5vw,40px);background:var(--navy);color:#fff;font-weight:700;padding:14px 22px;border-radius:4px;text-decoration:none}
+.multi .consult:hover{text-decoration:underline}
+
+/* ---------- Wide nav with six items ---------- */
+@media (min-width:1181px){
+  .nav{padding-right:calc(var(--gutter-r) + 210px);gap:clamp(14px,1.9vw,30px)}
+  .nav a{font-size:clamp(14px,1.18vw,18px)}
+}
+/* ---------- Back to top ---------- */
+.to-top{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#fff;box-shadow:0 6px 18px rgba(8,18,40,.3);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:#a37420}
+.to-top svg{width:22px;height:22px}
+@media (prefers-reduced-motion: reduce){.to-top{transition:none}}
 </style>
 
 </head>
@@ -289,7 +313,8 @@ footer{background:var(--band);color:var(--band-ink)}
   <nav class="nav" aria-label="Главное меню">
     <a href="#about">О нас</a>
     <a href="#certification">Сертификация</a>
-    <a href="#logistics">Консультации</a>
+    <a href="#logistics">Проектная логистика</a>
+    <a href="#multimodal">Мультимодальная логистика</a>
     <a href="#contact">Контакты</a>
     <a class="cta" href="#quote">Заявка на расчёт</a>
   </nav>
@@ -305,7 +330,7 @@ footer{background:var(--band);color:var(--band-ink)}
         <p>Укажите оборудование, запчасти или услугу. Мы проверим наличие, сроки поставки и необходимые документы и вернёмся к вам с ценой.</p>
       </div>
       <form id="quote-form" data-subj="Заявка на расчёт">
-        <label class="full">Услуга<select name="service" data-k="Услуга"><option>Поставка оборудования и запчастей</option><option>Сертификация и разрешительные документы</option><option>Консультация по проектной логистике</option></select></label>
+        <label class="full">Услуга<select name="service" data-k="Услуга"><option>Поставка оборудования и запчастей</option><option>Сертификация и разрешительные документы</option><option>Консультация по проектной логистике</option><option>Мультимодальные перевозки</option></select></label>
         <label>Имя<input name="name" autocomplete="name" required data-k="Имя"></label>
         <label>Компания<input name="company" autocomplete="organization" data-k="Компания"></label>
         <label>Телефон / WhatsApp<input name="phone" type="tel" autocomplete="tel" data-k="Телефон / WhatsApp"></label>
@@ -372,19 +397,6 @@ footer{background:var(--band);color:var(--band-ink)}
         <li><h3>Запасные части</h3><p>Оригинальные запчасти для оборудования, которое уже находится в эксплуатации.</p></li>
         <li><h3>Комплектующие</h3><p>Импортные комплектующие для обслуживания, модернизации и новых линий.</p></li>
         <li><h3>Изделия на заказ</h3><p>Детали под заказ для действующего или нового оборудования.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="photos" aria-labelledby="photos-title">
-    <div class="wrap">
-      <p class="eyebrow">Логистика</p>
-      <h2 id="photos-title">Морем, железной дорогой и автотранспортом — до вашей площадки</h2>
-      <ul class="photo-grid">
-        <li><img src="/assets/photos/port-cranes.webp" alt="Морские перевозки и портовая обработка" width="960" height="720" loading="lazy" decoding="async"><span>Морские перевозки и портовая обработка</span></li>
-        <li><img src="/assets/photos/heavy-cargo.webp" alt="Тяжеловесные и негабаритные грузы" width="960" height="720" loading="lazy" decoding="async"><span>Тяжеловесные и негабаритные грузы</span></li>
-        <li><img src="/assets/photos/container-train.webp" alt="Железнодорожные контейнерные перевозки" width="960" height="720" loading="lazy" decoding="async"><span>Железнодорожные контейнерные перевозки</span></li>
-        <li><img src="/assets/photos/container-terminal.webp" alt="Контейнерные терминалы и перевалка" width="960" height="720" loading="lazy" decoding="async"><span>Контейнерные терминалы и перевалка</span></li>
       </ul>
     </div>
   </section>
@@ -456,18 +468,37 @@ footer{background:var(--band);color:var(--band-ink)}
         <span class="to">Основные маршруты</span>
         <span class="via">Средний коридор (Чёрное море – Каспий) · Ж/д из Китая · Автодоставка из Европы</span>
       </div>
-      <div class="destination">
-        <span class="to">Дальнейшая доставка из Узбекистана</span>
-        <span class="via">Южный Казахстан · Ош (Кыргызстан) · Таджикистан · Афганистан · Пакистан</span>
+      <p><a class="consult" href="mailto:info@mirelprosolutions.com?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D0%B8%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D0%BE%D0%B9%20%D0%BB%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B5%20%D0%B2%20%D0%A6%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%90%D0%B7%D0%B8%D0%B8">Запросить консультацию →</a></p>
+    </div>
+  </section>
+
+  <section id="multimodal" class="multi" aria-labelledby="multi-title">
+    <div class="wrap">
+      <div class="cert-head">
+        <div>
+          <p class="eyebrow">Мультимодальная логистика</p>
+          <h2 id="multi-title">Мультимодальные перевозки в Центральную Азию</h2>
+        </div>
+        <p>Сочетаем морской, железнодорожный, автомобильный и авиатранспорт, чтобы доставить груз из Европы, Азии и Америки в Узбекистан и соседние страны по маршруту, оптимальному по срокам и бюджету.</p>
       </div>
-      <h3 class="cargo-sub">Типы грузов, по которым мы консультируем</h3>
+      <ul class="photo-grid">
+        <li><img src="/assets/photos/port-cranes.webp" alt="Морские перевозки и портовая обработка" width="960" height="720" loading="lazy" decoding="async"><span>Морские перевозки и портовая обработка</span></li>
+        <li><img src="/assets/photos/heavy-cargo.webp" alt="Тяжеловесные и негабаритные грузы" width="960" height="720" loading="lazy" decoding="async"><span>Тяжеловесные и негабаритные грузы</span></li>
+        <li><img src="/assets/photos/container-train.webp" alt="Железнодорожные контейнерные перевозки" width="960" height="720" loading="lazy" decoding="async"><span>Железнодорожные контейнерные перевозки</span></li>
+        <li><img src="/assets/photos/container-terminal.webp" alt="Контейнерные терминалы и перевалка" width="960" height="720" loading="lazy" decoding="async"><span>Контейнерные терминалы и перевалка</span></li>
+      </ul>
+      <h3 class="cargo-sub">Типы грузов</h3>
       <ul class="cert-steps cargo">
         <li><h3>Срочные и ценные грузы</h3><p>Авиадоставка срочных и дорогостоящих грузов.</p></li>
         <li><h3>Отдельная машина (FTL)</h3><p>Перевозка без консолидации со сторонними грузами.</p></li>
         <li><h3>Сборные грузы (LCL, LTL)</h3><p>Консолидация грузов нескольких отправителей в одном транспорте или контейнере.</p></li>
         <li><h3>Негабаритные грузы</h3><p>Перевозка грузов, размеры которых превышают стандартные.</p></li>
       </ul>
-      <p><a class="consult" href="mailto:info@mirelprosolutions.com?subject=%D0%9A%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D0%B8%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D0%BE%D0%B9%20%D0%BB%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B5%20%D0%B2%20%D0%A6%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%90%D0%B7%D0%B8%D0%B8">Запросить консультацию →</a></p>
+      <div class="destination">
+        <span class="to">Дальнейшая доставка из Узбекистана</span>
+        <span class="via">Южный Казахстан · Ош (Кыргызстан) · Таджикистан · Афганистан · Пакистан</span>
+      </div>
+      <p><a class="consult" href="#quote">Запросить расчёт →</a></p>
     </div>
   </section>
 
@@ -496,6 +527,7 @@ footer{background:var(--band);color:var(--band-ink)}
     </div>
   </section>
 </main>
+<a class="to-top" href="#" aria-label="Наверх" title="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
 <footer id="contact">
   <div class="wrap foot">
@@ -515,6 +547,11 @@ footer{background:var(--band);color:var(--band-ink)}
 </footer>
 
 <script src="/assets/newyear.js" defer></script>
+<script>
+(function(){var b=document.querySelector('.to-top');if(!b)return;
+function u(){b.classList.toggle('show',window.scrollY>600)}window.addEventListener('scroll',u,{passive:true});u();
+b.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'',location.pathname);});})();
+</script>
 <script>
 (function(){var f=document.getElementById('quote-form');if(!f)return;
 f.addEventListener('submit',function(e){e.preventDefault();var lines=[];
