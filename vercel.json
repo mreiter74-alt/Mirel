@@ -1,0 +1,68 @@
+{
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "mirel-pro-solutions.vercel.app"
+        }
+      ],
+      "destination": "https://www.mirelprosolutions.com/",
+      "permanent": true
+    },
+    {
+      "source": "/de/index.html",
+      "destination": "/de/",
+      "permanent": true
+    },
+    {
+      "source": "/de/",
+      "has": [
+        {
+          "type": "host",
+          "value": "mirel-pro-solutions.vercel.app"
+        }
+      ],
+      "destination": "https://www.mirelprosolutions.com/de/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/index.html",
+      "destination": "/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/",
+      "has": [
+        {
+          "type": "host",
+          "value": "mirel-pro-solutions.vercel.app"
+        }
+      ],
+      "destination": "https://www.mirelprosolutions.com/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/uz/index.html",
+      "destination": "/uz/",
+      "permanent": true
+    },
+    {
+      "source": "/uz/",
+      "has": [
+        {
+          "type": "host",
+          "value": "mirel-pro-solutions.vercel.app"
+        }
+      ],
+      "destination": "https://www.mirelprosolutions.com/uz/",
+      "permanent": true
+    }
+  ]
+}
