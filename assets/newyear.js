@@ -3,7 +3,7 @@
    delete this file and its <script> tag on the four pages. */
 (function () {
   var now = new Date();
-  if (now >= new Date(2027, 0, 8)) return;
+  if (now >= new Date(2027, 0, 7)) return;
   var art = document.querySelector('.hero-art');
   var header = document.querySelector('.hero');
   if (!art || !header) return;
