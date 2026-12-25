@@ -369,6 +369,7 @@ footer{background:var(--band);color:var(--band-ink)}
 
 
 
+
 /* ---------- Landing pages ---------- */
 .hero.sub{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;background:var(--band);padding:calc(14px + env(safe-area-inset-top,0px)) var(--gutter-r) 14px var(--gutter-l)}
 .hero.sub .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--display);font-size:15px;letter-spacing:.1em;white-space:nowrap}
@@ -436,3 +437,11 @@ footer .credits{opacity:1}
 .ior-head .lead-card.ior-lead img{width:100%;aspect-ratio:4/5}
 .ior-head .lead-card.ior-lead .role{letter-spacing:.14em;line-height:1.5}
 @media (max-width:760px){.ior-head{grid-template-columns:1fr}.ior-head .lead-card.ior-lead{width:100%;flex-direction:row;align-items:center}.ior-head .lead-card.ior-lead img{width:110px}}
+
+/* ---------- Company profile download ---------- */
+.pdf-dl{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(28px,3.5vw,40px);padding:14px 22px 14px 16px;border:1px solid var(--line);border-left:3px solid var(--gold);background:#fff;color:var(--ink);text-decoration:none;transition:box-shadow .2s,transform .2s}
+.pdf-dl:hover{box-shadow:0 10px 26px rgba(10,20,50,.12);transform:translateY(-1px)}
+.pdf-dl svg{width:30px;height:30px;color:#8c6219;flex:none}
+.pdf-dl span{display:grid;gap:2px}
+.pdf-dl b{font-size:16px}
+.pdf-dl em{font-style:normal;font-size:13px;color:var(--muted)}
