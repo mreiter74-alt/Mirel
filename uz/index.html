@@ -572,6 +572,14 @@ footer .credits{opacity:1}
 .ior-head .lead-card.ior-lead img{width:100%;aspect-ratio:4/5}
 .ior-head .lead-card.ior-lead .role{letter-spacing:.14em;line-height:1.5}
 @media (max-width:760px){.ior-head{grid-template-columns:1fr}.ior-head .lead-card.ior-lead{width:100%;flex-direction:row;align-items:center}.ior-head .lead-card.ior-lead img{width:110px}}
+
+/* ---------- Company profile download ---------- */
+.pdf-dl{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(28px,3.5vw,40px);padding:14px 22px 14px 16px;border:1px solid var(--line);border-left:3px solid var(--gold);background:#fff;color:var(--ink);text-decoration:none;transition:box-shadow .2s,transform .2s}
+.pdf-dl:hover{box-shadow:0 10px 26px rgba(10,20,50,.12);transform:translateY(-1px)}
+.pdf-dl svg{width:30px;height:30px;color:#8c6219;flex:none}
+.pdf-dl span{display:grid;gap:2px}
+.pdf-dl b{font-size:16px}
+.pdf-dl em{font-style:normal;font-size:13px;color:var(--muted)}
 </style>
 
 </head>
@@ -820,6 +828,10 @@ footer .credits{opacity:1}
         <li><h3>Mahalliy hamkorlar tarmogʻi</h3><p>Bojxona, import, sertifikatlash va tashish boʻyicha litsenziyalangan hamkorlar.</p></li>
         <li><h3>Xalqaro hamkorlik</h3><p>Markaziy Osiyoda biznesni rivojlantirish uchun Yevropada yagona aloqa nuqtasi.</p></li>
       </ul>
+      <a class="pdf-dl" href="/assets/mirel-pro-company-profile-uz.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6m-3-3 3 3 3-3"/></svg>
+        <span><b>Kompaniya profili</b><em>PDF yuklab olish, 1 sahifa</em></span>
+      </a>
     </div>
   </section>
 
