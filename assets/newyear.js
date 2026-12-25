@@ -1,5 +1,5 @@
 /* Temporary New Year decoration: snowy fir branches, garlands, snow and a short greeting.
-   Shows until 7 January 2027 inclusive, then does nothing. To remove early,
+   Shows until 6 January 2027 inclusive; from 7 January it does nothing. To remove early,
    delete this file and its <script> tag on the four pages. */
 (function () {
   var now = new Date();
