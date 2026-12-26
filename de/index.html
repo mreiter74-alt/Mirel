@@ -586,6 +586,9 @@ footer .credits{opacity:1}
 html:lang(zh){--body:"Manrope","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif;--display:"Michroma","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif}
 html:lang(zh) body{line-height:1.7}
 html:lang(zh) .eyebrow,html:lang(zh) .tagp,html:lang(zh) .aud-label{letter-spacing:.1em}
+.sol-grid li.w{grid-column:span 6}
+.biz{background:var(--bg)}
+.biz~.about2{border-top:1px solid var(--line)}
 </style>
 
 </head>
@@ -662,6 +665,12 @@ html:lang(zh) .eyebrow,html:lang(zh) .tagp,html:lang(zh) .aud-label{letter-spaci
           <a class="more" href="#supply">Industriebedarf →</a>
         </li>
         <li class="s">
+          <span class="tagp">Usbekistan</span>
+          <h3>Markteintritt &amp; Geschäftsentwicklung</h3>
+          <p>Von ersten Kontakten und Geschäftsmöglichkeiten bis zur operativen Unterstützung vor Ort für europäische Hersteller.</p>
+          <a class="more" href="#business">Geschäftsentwicklung →</a>
+        </li>
+        <li class="s w">
           <span class="tagp">Kontakt</span>
           <h3>Unsicher, wo Sie anfangen sollen?</h3>
           <p>Sagen Sie uns, was Sie nach Usbekistan liefern möchten. Wir skizzieren Schritte, Dokumente und beteiligte Partner.</p>
@@ -818,6 +827,29 @@ html:lang(zh) .eyebrow,html:lang(zh) .tagp,html:lang(zh) .aud-label{letter-spaci
     </div>
   </section>
 
+  <section id="business" class="biz" aria-labelledby="biz-title">
+    <div class="wrap">
+      <div class="cert-head">
+        <div>
+          <p class="eyebrow">Markteintritt &amp; Geschäftsentwicklung · Usbekistan</p>
+          <h2 id="biz-title">Geschäftsentwicklung in Usbekistan für europäische Hersteller</h2>
+        </div>
+        <p>Wir verbinden europäische Hersteller mit Geschäftsmöglichkeiten in Usbekistan: vom Markteintritt über die Geschäftsentwicklung bis zur operativen Unterstützung vor Ort.</p>
+      </div>
+      <ul class="ticks cols" style="margin-top:clamp(24px,3vw,32px)">
+        <li>Markteintrittsstrategie und erste Schritte</li>
+        <li>Suche nach Kunden, Händlern und Partnern</li>
+        <li>Geschäftstermine und Unterstützung bei Verhandlungen</li>
+        <li>Ausschreibungen und Projektchancen</li>
+        <li>Nachverfolgung mit Kunden und Partnern vor Ort</li>
+        <li>Operative Unterstützung vor Ort: Import, Zertifizierung, Logistik</li>
+        <li>Aufbau einer lokalen Präsenz über Partner</li>
+        <li>Langfristige Geschäftsentwicklung</li>
+      </ul>
+      <div class="cta-row"><a class="btn dark" href="#contact" data-service="Markteintritt &amp; Geschäftsentwicklung">Markteintritt besprechen</a></div>
+    </div>
+  </section>
+
   <span id="team" aria-hidden="true"></span>
   <section id="about" class="about2" aria-labelledby="about-title">
     <div class="wrap">
@@ -850,7 +882,7 @@ html:lang(zh) .eyebrow,html:lang(zh) .tagp,html:lang(zh) .aud-label{letter-spaci
         <p>Beschreiben Sie Ihre Produkte und Pläne für Usbekistan oder Zentralasien. Wir melden uns mit den nächsten Schritten und den beteiligten Partnern.</p>
       </div>
       <form id="quote-form" data-subj="Anfrage">
-        <label class="full">Thema<select name="service" data-k="Thema"><option>Importer / Exporter of Record (IOR / EOR)</option><option>Produktzertifizierung</option><option>Koordination der Zollabwicklung</option><option>Kooperation multimodale Logistik</option><option>Projektlogistik / Schwerlast</option><option>Industriebedarf</option><option>Sonstiges</option></select></label>
+        <label class="full">Thema<select name="service" data-k="Thema"><option>Importer / Exporter of Record (IOR / EOR)</option><option>Produktzertifizierung</option><option>Koordination der Zollabwicklung</option><option>Kooperation multimodale Logistik</option><option>Projektlogistik / Schwerlast</option><option>Industriebedarf</option><option>Markteintritt &amp; Geschäftsentwicklung</option><option>Sonstiges</option></select></label>
         <label>Name<input name="name" autocomplete="name" required data-k="Name"></label>
         <label>Unternehmen<input name="company" autocomplete="organization" data-k="Unternehmen"></label>
         <label>Land<input name="country" autocomplete="country-name" data-k="Land"></label>

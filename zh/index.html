@@ -586,6 +586,9 @@ footer .credits{opacity:1}
 html:lang(zh){--body:"Manrope","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif;--display:"Michroma","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif}
 html:lang(zh) body{line-height:1.7}
 html:lang(zh) .eyebrow,html:lang(zh) .tagp,html:lang(zh) .aud-label{letter-spacing:.1em}
+.sol-grid li.w{grid-column:span 6}
+.biz{background:var(--bg)}
+.biz~.about2{border-top:1px solid var(--line)}
 </style>
 
 </head>
@@ -662,6 +665,12 @@ html:lang(zh) .eyebrow,html:lang(zh) .tagp,html:lang(zh) .aud-label{letter-spaci
           <a class="more" href="#supply">工业供应 →</a>
         </li>
         <li class="s">
+          <span class="tagp">乌兹别克斯坦</span>
+          <h3>市场进入与业务拓展</h3>
+          <p>为欧洲制造商提供从初步接触、商业机会到当地运营支持的全程服务。</p>
+          <a class="more" href="#business">业务拓展 →</a>
+        </li>
+        <li class="s w">
           <span class="tagp">联系我们</span>
           <h3>不知从何开始？</h3>
           <p>告诉我们您计划向乌兹别克斯坦出口什么产品。我们会说明所需步骤、单证和参与的合作伙伴。</p>
@@ -818,6 +827,29 @@ html:lang(zh) .eyebrow,html:lang(zh) .tagp,html:lang(zh) .aud-label{letter-spaci
     </div>
   </section>
 
+  <section id="business" class="biz" aria-labelledby="biz-title">
+    <div class="wrap">
+      <div class="cert-head">
+        <div>
+          <p class="eyebrow">市场进入与业务拓展 · 乌兹别克斯坦</p>
+          <h2 id="biz-title">为欧洲制造商拓展乌兹别克斯坦业务</h2>
+        </div>
+        <p>我们将欧洲制造商与乌兹别克斯坦的商业机会相连接：从市场进入、业务拓展到当地运营支持。</p>
+      </div>
+      <ul class="ticks cols" style="margin-top:clamp(24px,3vw,32px)">
+        <li>市场进入策略和初步步骤</li>
+        <li>寻找客户、经销商和合作伙伴</li>
+        <li>商务会谈及谈判支持</li>
+        <li>招标和项目机会</li>
+        <li>在当地跟进客户和合作伙伴</li>
+        <li>当地运营支持：进口、认证、物流</li>
+        <li>通过合作伙伴建立当地业务</li>
+        <li>长期业务拓展</li>
+      </ul>
+      <div class="cta-row"><a class="btn dark" href="#contact" data-service="市场进入与业务拓展">洽谈市场进入</a></div>
+    </div>
+  </section>
+
   <span id="team" aria-hidden="true"></span>
   <section id="about" class="about2" aria-labelledby="about-title">
     <div class="wrap">
@@ -850,7 +882,7 @@ html:lang(zh) .eyebrow,html:lang(zh) .tagp,html:lang(zh) .aud-label{letter-spaci
         <p>请介绍您的产品以及在乌兹别克斯坦或中亚的计划。我们会回复后续步骤以及参与的合作伙伴。</p>
       </div>
       <form id="quote-form" data-subj="询价">
-        <label class="full">咨询主题<select name="service" data-k="咨询主题"><option>进口 / 出口登记人（IOR / EOR）</option><option>产品认证</option><option>清关协调</option><option>多式联运合作</option><option>项目物流 / 重大件运输</option><option>工业供应</option><option>其他</option></select></label>
+        <label class="full">咨询主题<select name="service" data-k="咨询主题"><option>进口 / 出口登记人（IOR / EOR）</option><option>产品认证</option><option>清关协调</option><option>多式联运合作</option><option>项目物流 / 重大件运输</option><option>工业供应</option><option>市场进入与业务拓展</option><option>其他</option></select></label>
         <label>姓名<input name="name" autocomplete="name" required data-k="姓名"></label>
         <label>公司<input name="company" autocomplete="organization" data-k="公司"></label>
         <label>国家<input name="country" autocomplete="country-name" data-k="国家"></label>
