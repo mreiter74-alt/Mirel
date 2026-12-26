@@ -586,6 +586,9 @@ footer .credits{opacity:1}
 html:lang(zh){--body:"Manrope","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif;--display:"Michroma","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif}
 html:lang(zh) body{line-height:1.7}
 html:lang(zh) .eyebrow,html:lang(zh) .tagp,html:lang(zh) .aud-label{letter-spacing:.1em}
+.sol-grid li.w{grid-column:span 6}
+.biz{background:var(--bg)}
+.biz~.about2{border-top:1px solid var(--line)}
 </style>
 
 </head>
@@ -662,6 +665,12 @@ html:lang(zh) .eyebrow,html:lang(zh) .tagp,html:lang(zh) .aud-label{letter-spaci
           <a class="more" href="#supply">Промышленные поставки →</a>
         </li>
         <li class="s">
+          <span class="tagp">Узбекистан</span>
+          <h3>Выход на рынок и развитие бизнеса</h3>
+          <p>От первых контактов и бизнес-возможностей до операционной поддержки на месте для европейских производителей.</p>
+          <a class="more" href="#business">Развитие бизнеса →</a>
+        </li>
+        <li class="s w">
           <span class="tagp">Связаться</span>
           <h3>Не знаете, с чего начать?</h3>
           <p>Расскажите, что планируете ввозить в Узбекистан. Мы опишем шаги, документы и участвующих партнёров.</p>
@@ -818,6 +827,29 @@ html:lang(zh) .eyebrow,html:lang(zh) .tagp,html:lang(zh) .aud-label{letter-spaci
     </div>
   </section>
 
+  <section id="business" class="biz" aria-labelledby="biz-title">
+    <div class="wrap">
+      <div class="cert-head">
+        <div>
+          <p class="eyebrow">Выход на рынок и развитие бизнеса · Узбекистан</p>
+          <h2 id="biz-title">Развитие бизнеса в Узбекистане для европейских производителей</h2>
+        </div>
+        <p>Связываем европейских производителей с бизнес-возможностями в Узбекистане: от выхода на рынок и развития бизнеса до операционной поддержки на месте.</p>
+      </div>
+      <ul class="ticks cols" style="margin-top:clamp(24px,3vw,32px)">
+        <li>Стратегия выхода на рынок и первые шаги</li>
+        <li>Поиск клиентов, дистрибьюторов и партнёров</li>
+        <li>Деловые встречи и поддержка в переговорах</li>
+        <li>Тендеры и проектные возможности</li>
+        <li>Работа с клиентами и партнёрами на месте</li>
+        <li>Операционная поддержка на месте: импорт, сертификация, логистика</li>
+        <li>Открытие местного присутствия через партнёров</li>
+        <li>Долгосрочное развитие бизнеса</li>
+      </ul>
+      <div class="cta-row"><a class="btn dark" href="#contact" data-service="Выход на рынок и развитие бизнеса">Обсудить выход на рынок</a></div>
+    </div>
+  </section>
+
   <span id="team" aria-hidden="true"></span>
   <section id="about" class="about2" aria-labelledby="about-title">
     <div class="wrap">
@@ -850,7 +882,7 @@ html:lang(zh) .eyebrow,html:lang(zh) .tagp,html:lang(zh) .aud-label{letter-spaci
         <p>Расскажите о продукции и планах в Узбекистане или Центральной Азии. Мы ответим со следующими шагами и списком участвующих партнёров.</p>
       </div>
       <form id="quote-form" data-subj="Запрос">
-        <label class="full">Тема<select name="service" data-k="Тема"><option>Importer / Exporter of Record (IOR / EOR)</option><option>Сертификация продукции</option><option>Таможенное оформление</option><option>Сотрудничество в мультимодальной логистике</option><option>Проектная логистика / негабарит</option><option>Промышленные поставки</option><option>Другое</option></select></label>
+        <label class="full">Тема<select name="service" data-k="Тема"><option>Importer / Exporter of Record (IOR / EOR)</option><option>Сертификация продукции</option><option>Таможенное оформление</option><option>Сотрудничество в мультимодальной логистике</option><option>Проектная логистика / негабарит</option><option>Промышленные поставки</option><option>Выход на рынок и развитие бизнеса</option><option>Другое</option></select></label>
         <label>Имя<input name="name" autocomplete="name" required data-k="Имя"></label>
         <label>Компания<input name="company" autocomplete="organization" data-k="Компания"></label>
         <label>Страна<input name="country" autocomplete="country-name" data-k="Страна"></label>
